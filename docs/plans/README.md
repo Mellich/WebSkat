@@ -11,6 +11,10 @@ the other, in the order below. When a plan is done, its file stays here as a rec
 **Analysis feature:** the game analysis view ("Analyze game" in the result dialog) is implemented in
 eight steps, see `analysis/README.md`. It is independent of plans 01–10 and has its own order and rules.
 
+**Tutorial feature:** a Skat tutorial reachable from the start page (lesson picker, slides with quiz,
+guided games against bots with coach and hints) is planned in nine steps, see `tutorial/README.md`.
+Not implemented yet; it has its own order and rules.
+
 ## 1. Order (do not reorder)
 
 | # | Plan | Kind | Layers touched | Protocol change |
