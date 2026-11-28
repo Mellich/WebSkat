@@ -16,6 +16,46 @@ import styles from './SettingsDialog.module.css';
 const BACKS: readonly BackIndex[] = [0, 1, 2, 3];
 const CONFIRM_MODES = ['auto', 'always', 'never'] as const;
 const SCORING_MODES = ['seeger', 'standard'] as const;
+const DURATION_MIN_MS = 0;
+const DURATION_MAX_MS = 5000;
+const DURATION_STEP_MS = 200;
+
+/** The slider value as text: "0.6" / "0,6" (one decimal, per language). */
+function secondsLabel(ms: number, language: 'en' | 'de'): string {
+  return (ms / 1000).toFixed(1).replace('.', language === 'de' ? ',' : '.');
+}
+
+interface DurationSliderProps {
+  readonly testId: string;
+  readonly label: string;
+  readonly ms: number;
+  readonly language: 'en' | 'de';
+  readonly t: Translator;
+  readonly onChange: (ms: number) => void;
+}
+
+function DurationSlider({ testId, label, ms, language, t, onChange }: DurationSliderProps) {
+  return (
+    <label className={styles.field}>
+      <span>{label}</span>
+      <span className={styles.sliderRow}>
+        <input
+          type="range"
+          data-testid={testId}
+          min={DURATION_MIN_MS}
+          max={DURATION_MAX_MS}
+          step={DURATION_STEP_MS}
+          value={ms}
+          aria-valuetext={ms === 0 ? t('settings.durationOff') : t('settings.durationSeconds', { time: secondsLabel(ms, language) })}
+          onChange={(e) => { onChange(Number(e.target.value)); }}
+        />
+        <span className={styles.value}>
+          {ms === 0 ? t('settings.durationOff') : t('settings.durationSeconds', { time: secondsLabel(ms, language) })}
+        </span>
+      </span>
+    </label>
+  );
+}
 
 export interface SettingsDialogProps {
   readonly onClose: () => void;
@@ -94,35 +134,23 @@ function DisplaySettings({ settings, update, t }: SectionProps) {
         </div>
       </fieldset>
 
-      <label className={styles.field}>
-        <span>{t('settings.trickDisplay')}</span>
-        <select
-          data-testid="setting-trick-display"
-          value={settings.trickDisplayMs}
-          onChange={(e) => { update({ trickDisplayMs: Number(e.target.value) as 0 | 300 | 600 | 1000 | 2000 }); }}
-        >
-          <option value={0}>{t('settings.trickDisplayOff')}</option>
-          <option value={300}>{t('settings.trickDisplayShort')}</option>
-          <option value={600}>{t('settings.trickDisplayDefault')}</option>
-          <option value={1000}>{t('settings.trickDisplayLong')}</option>
-          <option value={2000}>{t('settings.trickDisplayVeryLong')}</option>
-        </select>
-      </label>
+      <DurationSlider
+        testId="setting-trick-display"
+        label={t('settings.trickDisplay')}
+        ms={settings.trickDisplayMs}
+        language={settings.language}
+        t={t}
+        onChange={(trickDisplayMs) => { update({ trickDisplayMs }); }}
+      />
 
-      <label className={styles.field}>
-        <span>{t('settings.bidBubble')}</span>
-        <select
-          data-testid="setting-bid-bubble"
-          value={settings.bidBubbleMs}
-          onChange={(e) => { update({ bidBubbleMs: Number(e.target.value) as 0 | 500 | 1000 | 2000 | 3000 }); }}
-        >
-          <option value={0}>{t('settings.bidBubbleOff')}</option>
-          <option value={500}>{t('settings.bidBubbleShort')}</option>
-          <option value={1000}>{t('settings.bidBubbleDefault')}</option>
-          <option value={2000}>{t('settings.bidBubbleLong')}</option>
-          <option value={3000}>{t('settings.bidBubbleVeryLong')}</option>
-        </select>
-      </label>
+      <DurationSlider
+        testId="setting-bid-bubble"
+        label={t('settings.bidBubble')}
+        ms={settings.bidBubbleMs}
+        language={settings.language}
+        t={t}
+        onChange={(bidBubbleMs) => { update({ bidBubbleMs }); }}
+      />
     </>
   );
 }

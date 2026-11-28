@@ -8,9 +8,9 @@ export const SettingsSchema = z.object({
   language: z.enum(['en', 'de']),
   cardBack: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
   confirmPlay: z.enum(['auto', 'always', 'never']),
-  trickDisplayMs: z.union([z.literal(0), z.literal(300), z.literal(600), z.literal(1000), z.literal(2000)]).default(600),
+  trickDisplayMs: z.number().min(0).max(5000).default(600),
   scoring: z.enum(['seeger', 'standard']),
-  bidBubbleMs: z.union([z.literal(0), z.literal(500), z.literal(1000), z.literal(2000), z.literal(3000)]).default(1000),
+  bidBubbleMs: z.number().min(0).max(5000).default(1000),
   tutorialSeen: z.boolean().default(false), // a tutorial lesson was finished (docs/ui.md §6)
 });
 

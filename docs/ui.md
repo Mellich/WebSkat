@@ -147,7 +147,7 @@ table (`closed` to everyone) and forgets its snapshot.
 
 The dialog has two tabs (`Display`: language, card back, trick and bid timing; `Play`: "Playing a
 card" and scoring). Language, "Playing a card" and scoring are `SegmentedControl`s; the two timing
-settings stay selects. Every change is saved at once.
+settings are sliders (0–5 s in 0.2 s steps, `input[type='range']`, themed in `global.css`). Every change is saved at once.
 
 | Field | Values (default) | In the dialog |
 |---|---|---|
@@ -155,9 +155,9 @@ settings stay selects. Every change is saved at once.
 | `language` | `en` \| `de` (browser: `de*` → de) | yes |
 | `cardBack` | 0–3 (2) | yes, with previews |
 | `confirmPlay` | `auto` (two taps on touch) \| `always` \| `never` (`auto`) | yes (`setting-confirm`, segmented, tab Play) |
-| `trickDisplayMs` | 0, 300, 600, 1000, 2000 (600) | yes (`setting-trick-display`, "Show finished trick") |
+| `trickDisplayMs` | number 0–5000 ms, slider in 0.2 s steps (600) | yes (`setting-trick-display`, "Show finished trick") |
 | `scoring` | `seeger` \| `standard` (`standard`) | yes (also the toggle in Stats; the result dialog reads it) |
-| `bidBubbleMs` | 0, 500, 1000, 2000, 3000 (1000) | yes (`setting-bid-bubble`, "Show bids as speech bubbles"); each viewer's own, no host pacing |
+| `bidBubbleMs` | number 0–5000 ms, slider in 0.2 s steps (1000) | yes (`setting-bid-bubble`, "Show bids as speech bubbles"); each viewer's own, no host pacing |
 | `tutorialSeen` | boolean (`false`) | no. Set when a tutorial lesson is finished (step 08); it sets the default of "Explain the basics first" and the Home highlight |
 Stored under `webskat.settings`, parsed with zod; invalid data → defaults. Migration: an old
 `botDelayMs` value is copied to `trickDisplayMs`.

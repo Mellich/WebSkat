@@ -14,6 +14,11 @@ Versions before 0.7.0 were reconstructed from the git history.
 - Skat tutorial: "Learn Skat" on the start page opens five lessons. "The basics" explains cards, card points, tricks, following suit and the two parties with pictures and quick questions. The game lessons (suit game, Grand, Null, defending with Kontra and Re) explain the game type and then let you play one guided game against two bots with a prepared deal: a coach explains each step, a tip line says what to do, and "Hint" shows a good move. "Scoring and extras" explains game value, Spitzen, Hand, Schneider, Schwarz, overbidding and the table rules. After a lesson you can repeat it, go to the next one or keep playing freely.
 - Dev builds of unreleased work can be published next to the releases: `npm run publish:pages:dev` builds the current worktree with the version marked as `-<branch>` (the branch name, e.g. `X.Y.Z-tutorial-claude`) and updates only the `dev/` folder of the `gh-pages` branch, reachable at mellich.github.io/WebSkat/dev, without creating a version, a release commit or a tag.
 
+### Changed
+
+- "Show finished trick" and "Show bids as speech bubbles" in the settings are sliders now (0–5 seconds, adjustable in 0.2 s steps) instead of a few fixed durations. The value shows "Off" at the left end.
+- A finished trick that is still shown no longer blocks the viewer's own turn: the playable cards stay clickable, and playing one removes the shown cards from the table at once, so the played card appears in the current trick.
+
 ## [0.16.0] - 2026-11-14
 
 ### Added

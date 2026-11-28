@@ -100,13 +100,16 @@ During bidding the hand is shown at full brightness but not clickable (`showAll`
 - Clicking a card in `legal.playableCards` sends `play`. Two-tap mode (setting `confirmPlay`:
   `auto` on coarse pointers, or `always`): the first tap raises the card, the second plays it.
   Illegal cards are disabled buttons (`disabled`, `aria-disabled="true"`, grey overlay). While a
-  trick is held the legal cards are disabled too, but keep their normal look.
+  trick is held the legal cards are disabled too, but keep their normal look — unless it is the
+  viewer's turn: then the hand stays clickable, and playing a card ends the hold at once, so the
+  shown cards leave the table and the played card appears in the current trick.
 - The engine clears the trick when the third card is played. `useShownTrick(game, trickDisplayMs)`
   holds a **newly completed** `lastTrick` on the table for the viewer's `trickDisplayMs`
-  (default 600 ms; 0 = off). While holding:
+  (slider 0–5 s in 0.2 s steps, default 0.6 s; 0 = off). While holding:
   - cards of the next trick are not drawn yet; the winner's card is highlighted;
   - the hand is paused (looks normal, no click handlers) and a pending two-tap selection is cleared;
-  - the status line says "{name} takes the trick";
+    on the viewer's own turn it is not paused and playing a card dismisses the hold;
+  - the status line says "{name} takes the trick" ("Your turn" wins when it is the viewer's turn);
   - clicking the trick area (`trick-dismiss`) ends the hold for this viewer only;
   - `ResultDialog` opens only after the hold ends.
   A trick already present on the first render (reload/reconnect) does not start a hold. A new
@@ -122,7 +125,7 @@ In a Bock game (skat-rules §13) the status area shows one more line below the s
 declarer line. While a phase panel covers the status area, the panel shows the declarer line, the Bock
 line and (only while the player on turn is disconnected) the status text instead (§1).
 
-1. Holding a trick → "{winner} takes the trick".
+1. Holding a trick → "{winner} takes the trick" (on the viewer's own turn: "Your turn" instead).
 2. Finished → empty.
 3. Viewer's turn → "Your turn".
 4. Player on turn is disconnected (`waitingFor`) → "Waiting for {name} to reconnect…".

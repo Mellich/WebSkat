@@ -52,6 +52,16 @@ describe('settings persistence', () => {
     expect(loadSettings(memoryStorage({ 'webskat.settings': JSON.stringify(seen) }), 'en').tutorialSeen).toBe(true);
   });
 
+  it('keeps any duration between 0 and 5 s and falls back outside the range', () => {
+    const storage = memoryStorage();
+    saveSettings(storage, { ...defaultSettings('en'), trickDisplayMs: 4600, bidBubbleMs: 5000 });
+    const loaded = loadSettings(storage, 'en');
+    expect(loaded.trickDisplayMs).toBe(4600);
+    expect(loaded.bidBubbleMs).toBe(5000);
+    const outside = memoryStorage({ 'webskat.settings': JSON.stringify({ ...defaultSettings('en'), trickDisplayMs: 6000 }) });
+    expect(loadSettings(outside, 'en').trickDisplayMs).toBe(600);
+  });
+
   it('uses standard scoring by default', () => {
     expect(defaultSettings('en').scoring).toBe('standard');
   });

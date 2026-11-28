@@ -25,6 +25,24 @@
   padding: 0 10px;
 }
 
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sliderRow input[type='range'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.value {
+  min-width: 3.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .backs {
   display: flex;
   gap: 8px;
