@@ -106,10 +106,11 @@ export function GameScreen({ view, game, connection }: GameScreenProps) {
     }
     setPending(null);
     send({ type: 'play', card });
+    shown.dismiss();
   };
 
   const statusLine = ((): string => {
-    if (shown.holding && shown.winnerId !== null) return t('trick.takesNow', { name: nameOf(shown.winnerId) });
+    if (shown.holding && shown.winnerId !== null && !myTurn) return t('trick.takesNow', { name: nameOf(shown.winnerId) });
     if (game.phase === 'finished') return '';
     if (myTurn) return t('status.yourTurn');
     if (game.turnId === null) return '';
@@ -242,7 +243,7 @@ export function GameScreen({ view, game, connection }: GameScreenProps) {
             declaration={game.declaration ?? (game.ramsch ? RAMSCH_ORDER : null)}
             legal={isDiscarding ? discardable : playable}
             showAll={game.phase === 'bidding'}
-            paused={shown.holding}
+            paused={shown.holding && !(isPlaying && myTurn)}
             mode={isDiscarding ? 'discard' : 'play'}
             selected={isDiscarding ? discardPick : shown.holding || pending === null ? [] : [pending]}
             highlight={isDiscarding && game.skat !== null ? game.skat : []}
