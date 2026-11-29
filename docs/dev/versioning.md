@@ -76,3 +76,19 @@ Never edit the items of released versions, except to fix a typo.
 3. Pushing `main` and the tag is not part of the script; do it only if the user asks
    (`git push origin main vX.Y.Z`).
 4. Report the version, the tag, the check result and what was pushed.
+
+## 5. Publishing to dev (on request)
+
+When the user asks to publish or release **to dev**, publish the current worktree as an unreleased
+dev build instead of making a release:
+
+1. Commit pending work first (the publish script refuses a dirty `gh-pages` worktree) and run
+   `npm run publish:pages:dev` on `main`. The script (`scripts/publish-gh-pages.mjs dev`) runs
+   `npm run check`, builds with `WEBSKAT_VERSION_SUFFIX=dev` (the app version becomes
+   `X.Y.Z-dev`, `vite.config.ts`) and updates **only the `dev/` subfolder** of `gh-pages`; the site
+   root keeps the last release.
+2. Push with `git push origin gh-pages`. The dev build is then reachable at
+   `https://mellich.github.io/WebSkat/dev`.
+3. It creates no release: no changelog entry is renamed, the version is not bumped, no commit is
+   made on `main` and no tag is created.
+4. Report the source revision, the check result and what was pushed.
