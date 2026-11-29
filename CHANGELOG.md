@@ -7,6 +7,12 @@ next version: `docs/dev/versioning.md`.
 
 Versions before 0.7.0 were reconstructed from the git history.
 
+## [Unreleased]
+
+### Added
+
+- Dev builds of unreleased work can be published next to the releases: `npm run publish:pages:dev` builds the current worktree with the version marked as `-dev` and updates only the `dev/` folder of the `gh-pages` branch, reachable at mellich.github.io/WebSkat/dev, without creating a version, a release commit or a tag.
+
 ## [0.16.0] - 2026-11-14
 
 ### Added

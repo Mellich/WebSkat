@@ -51,7 +51,9 @@ commands and receive per-player redacted views (`docs/architecture.md`).
 13. **Every code change adds a `CHANGELOG.md` entry under `## [Unreleased]`; it never bumps the
     version.** Only when the user requests a release: pick the semver from the collected entries,
     run `npm run release -- X.Y.Z` (release commit, tag `vX.Y.Z`, publish and push `gh-pages`;
-    `docs/dev/versioning.md` §4). `package.json` `"version"` is the single source; the newest
+    `docs/dev/versioning.md` §4). When the user asks to publish or release **to dev**, run
+    `npm run publish:pages:dev` instead; it bumps nothing and updates only `gh-pages/dev`
+    (`docs/dev/versioning.md` §5). `package.json` `"version"` is the single source; the newest
     released changelog version must match it (`src/ui/changelog/changelog.test.ts` checks this).
 
 ## 4. How to work (summary of `docs/dev/workflow.md`)
@@ -83,6 +85,7 @@ npm run textures                     regenerate the felt stamp and the oak textu
 npm run relay                        local signaling relay (port 8787)
 npm run release -- X.Y.Z             release (only on request): version, commit, tag vX.Y.Z, publish + push gh-pages
 npm run publish:pages                build and prepare the gh-pages commit (no push)
+npm run publish:pages:dev            build and prepare an X.Y.Z-dev deploy into gh-pages/dev (no push, no version bump)
 ```
 
 Dev pages (DEV builds): `#/dev/local?seed=N&players=3..6&bots=easy|normal|strong` (offline game

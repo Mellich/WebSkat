@@ -21,6 +21,7 @@
     "assets": "node scripts/make-assets.mjs",
     "textures": "node scripts/make-textures.mjs",
     "publish:pages": "node scripts/publish-gh-pages.mjs",
+    "publish:pages:dev": "node scripts/publish-gh-pages.mjs dev",
     "release": "node scripts/release.mjs",
     "relay": "node scripts/relay.mjs",
     "e2e": "playwright test"

@@ -26,6 +26,9 @@ in secure contexts; `localhost` is fine for development).
 `scripts/publish-gh-pages.mjs`: runs `npm run check` and `npm run build`, adds a temporary git
 worktree for `gh-pages` (creates an orphan branch if missing), replaces its content with `dist/`
 plus `.nojekyll`, and commits there. It does not push and does not change the current branch.
+With the argument `dev` (`npm run publish:pages:dev`) it builds with the version marked as
+`X.Y.Z-dev` and updates only the `dev/` subfolder of the branch (the unreleased dev build,
+`dev/versioning.md` §5); the site root keeps the last release.
 The GitHub workflow (`.github/workflows/pages.yml`, "Validate") only checks and builds `main`.
 
 ## 3. Signaling configuration (build-time, `.env.local`, see `.env.example`)
