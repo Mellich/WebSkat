@@ -13,6 +13,11 @@ Versions before 0.7.0 were reconstructed from the git history.
 
 - Dev builds of unreleased work can be published next to the releases: `npm run publish:pages:dev` builds the current worktree with the version marked as `-dev` and updates only the `dev/` folder of the `gh-pages` branch, reachable at mellich.github.io/WebSkat/dev, without creating a version, a release commit or a tag.
 
+### Changed
+
+- "Show finished trick" and "Show bids as speech bubbles" in the settings are sliders now (0–5 seconds, adjustable in 0.2 s steps) instead of a few fixed durations. The value shows "Off" at the left end.
+- A finished trick that is still shown no longer blocks the viewer's own turn: the playable cards stay clickable, and playing one removes the shown cards from the table at once, so the played card appears in the current trick.
+
 ## [0.16.0] - 2026-11-14
 
 ### Added

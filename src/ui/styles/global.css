@@ -139,6 +139,13 @@ select option {
   background-color: var(--panel-solid);
 }
 
+input[type='range'] {
+  color-scheme: dark;
+  accent-color: var(--accent);
+  min-height: var(--tap);
+  margin: 0;
+}
+
 select:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 1px;
