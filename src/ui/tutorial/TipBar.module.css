@@ -1,0 +1,24 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background-color: var(--panel-solid);
+  border-bottom: 1px solid var(--panel-edge);
+  min-height: 44px;
+}
+
+/* One line; the full text stays in the title attribute. */
+.text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.95rem;
+}
+
+.bar button {
+  flex: none;
+}

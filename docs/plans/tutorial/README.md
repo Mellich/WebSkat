@@ -1,6 +1,6 @@
 # Skat tutorial: implementation plan
 
-**Status:** planned, not implemented. Nothing in `src/` exists yet for this feature.
+**Status:** implemented (steps 01–09). Decisions used: I192 (step 01), I193–I194 (02), I195 (03), I196 (04), I197 (05), I198 (06), I199 (07), I200–I201 (08). The e2e spec is `e2e/tutorial.spec.ts`; the feature's files are listed in §6, the docs in the steps.
 
 The user's request: a **tutorial to learn Skat**, reachable from the start page. It explains the game
 in **dialogs**. At the beginning the player **chooses which game type to learn**. The content was

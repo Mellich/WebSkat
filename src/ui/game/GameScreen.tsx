@@ -12,6 +12,7 @@ import { cls } from '../classNames';
 import { useT, type Translator } from '../i18n';
 import { useSettings } from '../store/settings';
 import { useSession } from '../store/session';
+import { useHintCards } from '../tutorial/hintContext';
 import { AbortGameButton } from './AbortGameButton';
 import { bubbleText, type BidBubble } from './bidBubbles';
 import { cardName } from './labels';
@@ -64,6 +65,7 @@ export function GameScreen({ view, game, connection }: GameScreenProps) {
   const cardBack = useSettings((s) => s.cardBack);
   const scoring = useSettings((s) => s.scoring);
   const records = useSession((s) => s.records);
+  const hintCards = useHintCards(); // the tutorial's hint; empty elsewhere
   // the final dialog is closed for this many played games; a further round reopens it at its end
   const [seriesClosedAt, setSeriesClosedAt] = useState<number | null>(null);
   const seriesClosed = seriesClosedAt === view.table.gamesPlayed;
@@ -245,7 +247,7 @@ export function GameScreen({ view, game, connection }: GameScreenProps) {
             paused={shown.holding}
             mode={isDiscarding ? 'discard' : 'play'}
             selected={isDiscarding ? discardPick : shown.holding || pending === null ? [] : [pending]}
-            highlight={isDiscarding && game.skat !== null ? game.skat : []}
+            highlight={isDiscarding && game.skat !== null ? game.skat : hintCards}
             {...(isDiscarding ? { onToggle: toggleDiscard } : {})}
             {...(isPlaying ? { onPlay: playCard } : {})}
             label={label}

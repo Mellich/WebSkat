@@ -204,3 +204,9 @@ once somebody has won the bidding:
 | `doubling`, `playing`, `finished` | "Grand Hand by Anna (bid 23)", plus "· took the Skat" when the Skat was taken, plus "· Kontra" or "· Re" once said |
 
 Nothing is shown during the bidding and for a round that was passed in.
+
+## 10. Tutorial hint highlight
+
+The hand highlights the cards of the tutorial hint (`HintCardsProvider`, `hintContext.ts`) when
+a card to play is suggested. Outside the tutorial the context is empty, so the highlight is unchanged
+for normal tables. While discarding, the two Skat cards stay highlighted as before.

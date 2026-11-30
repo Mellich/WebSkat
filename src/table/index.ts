@@ -10,3 +10,4 @@ export * from './view';
 export * from './bot';
 export type { BotView } from './bot/knowledge';
 export * from './analysis';
+export * from './tutorial';

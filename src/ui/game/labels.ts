@@ -4,7 +4,7 @@ import { rankOf, suitOf, type CardId, type Declaration, type Rank, type Suit } f
 import type { Translator } from '../i18n';
 import type { TranslationKey } from '../i18n/en';
 
-const RANK_KEYS: Readonly<Record<Rank, TranslationKey>> = {
+export const RANK_KEYS: Readonly<Record<Rank, TranslationKey>> = {
   '7': 'rank.7',
   '8': 'rank.8',
   '9': 'rank.9',

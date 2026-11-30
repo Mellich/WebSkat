@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction, isFinished, newGame } from './game';
+import { applyAction, gameFromDeal, isFinished, newGame } from './game';
+import { deal } from './deck';
 import {
   DECLARE_HEARTS,
   HOLD,
@@ -169,5 +170,39 @@ describe('immutability', () => {
     const before = snapshot(state);
     apply(state, 'middlehand', bid(18));
     expect(state).toEqual(before);
+  });
+});
+
+describe('gameFromDeal', () => {
+  const OPTIONS = { ramschOnPassIn: true, kontra: true };
+  it('newGame(seed) equals gameFromDeal(deal(seed)) for seeds 1..20', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      expect(newGame(seed)).toEqual(gameFromDeal(deal(seed)));
+      expect(newGame(seed, OPTIONS)).toEqual(gameFromDeal(deal(seed), OPTIONS));
+    }
+  });
+
+  it('starts the bidding from the given hands and Skat', () => {
+    const dealt = deal(7);
+    const state = gameFromDeal(dealt);
+    expect(state.phase).toBe('bidding');
+    expect(state.turn).toBe('middlehand');
+    expect(state.hands).toEqual(dealt.hands);
+    expect(state.initialHands).toEqual(dealt.hands);
+    expect(state.skat).toEqual(dealt.skat);
+  });
+
+  it('does not mutate a deep-frozen input', () => {
+    const dealt = deal(8);
+    const frozen = {
+      hands: {
+        forehand: Object.freeze([...dealt.hands.forehand]),
+        middlehand: Object.freeze([...dealt.hands.middlehand]),
+        hindhand: Object.freeze([...dealt.hands.hindhand]),
+      },
+      skat: Object.freeze([...dealt.skat]),
+    };
+    expect(() => gameFromDeal(frozen)).not.toThrow();
+    expect(gameFromDeal(frozen).hands).toEqual(dealt.hands);
   });
 });

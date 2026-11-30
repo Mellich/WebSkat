@@ -41,6 +41,8 @@ declaring ──declare──▶ doubling ──window closes (`doubling.ts`)─
 
 ```ts
 newGame(seed: number, options: GameOptions = DEFAULT_GAME_OPTIONS): GameState
+gameFromDeal(deal: Deal, options: GameOptions = DEFAULT_GAME_OPTIONS): GameState   // newGame(seed) = gameFromDeal(deal(seed)); used by the tutorial (docs/plans/tutorial/)
+validateDeal(deal: Deal): Result<Deal, GameErrorCode>                             // 10/10/10/2 different valid cards, UNKNOWN_CARD (dealCheck.ts)
 applyAction(state, role, action): Result<GameState, GameErrorCode>
 getLegal(state, role): Legal                 // {} when role is not on turn      (legal.ts)
 enumerateActions(state, role): GameAction[]  // derived from getLegal; [] when not on turn  (legal.ts)

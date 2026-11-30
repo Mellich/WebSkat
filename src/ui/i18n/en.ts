@@ -6,8 +6,11 @@ import { enGame } from './parts/enGame';
 import { enAnalysis } from './parts/enAnalysis';
 import { enLog } from './parts/enLog';
 import { enPanels } from './parts/enPanels';
+import { enTutorial } from './parts/enTutorial';
+import { enTutorialBasics } from './parts/enTutorialBasics';
+import { enTutorialLessons } from './parts/enTutorialLessons';
 
-export const en = { ...enApp, ...enGame, ...enPanels, ...enLog, ...enAnalysis } as const;
+export const en = { ...enApp, ...enGame, ...enPanels, ...enLog, ...enAnalysis, ...enTutorial, ...enTutorialBasics, ...enTutorialLessons } as const;
 
 export type TranslationKey = keyof typeof en;
 export type Dict = Record<TranslationKey, string>;

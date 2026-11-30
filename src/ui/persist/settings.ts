@@ -11,6 +11,7 @@ export const SettingsSchema = z.object({
   trickDisplayMs: z.union([z.literal(0), z.literal(300), z.literal(600), z.literal(1000), z.literal(2000)]).default(600),
   scoring: z.enum(['seeger', 'standard']),
   bidBubbleMs: z.union([z.literal(0), z.literal(500), z.literal(1000), z.literal(2000), z.literal(3000)]).default(1000),
+  tutorialSeen: z.boolean().default(false), // a tutorial lesson was finished (docs/ui.md §6)
 });
 
 export type Settings = z.infer<typeof SettingsSchema>;
@@ -26,6 +27,7 @@ export function defaultSettings(browserLanguage: string): Settings {
     trickDisplayMs: 600,
     scoring: 'standard',
     bidBubbleMs: 1000,
+    tutorialSeen: false,
   };
 }
 

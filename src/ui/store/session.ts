@@ -23,7 +23,13 @@ export interface SessionState {
   readonly view: TableView | null;
   readonly records: readonly GameRecord[];
   readonly toasts: readonly Toast[];
-  readonly attach: (input: { readonly key: string; readonly connection: GameConnection; readonly host?: Host }) => void;
+  /** `cacheRecords: false` keeps the records of this table out of localStorage (the tutorial). */
+  readonly attach: (input: {
+    readonly key: string;
+    readonly connection: GameConnection;
+    readonly host?: Host;
+    readonly cacheRecords?: boolean;
+  }) => void;
   /** 'leave' tells the host first (GameConnection.leave); 'close' just disconnects. */
   readonly detach: (mode?: 'close' | 'leave') => void;
   readonly toast: (text: string, kind?: 'error' | 'info') => void;
@@ -42,6 +48,7 @@ export function errorText(code: string, message: string): string {
 export const useSession = create<SessionState>()((set, get) => {
   let unsubscribe: (() => void) | null = null;
   let nextToast = 1;
+  let cacheEnabled = true; // of the attached table
 
   const addToast = (text: string, kind: 'error' | 'info' = 'info'): void => {
     const id = nextToast++;
@@ -51,7 +58,7 @@ export const useSession = create<SessionState>()((set, get) => {
   /** Keeps the statistics available after a reload; the host's list is authoritative. */
   const cache = (key: string | null, records: readonly GameRecord[]): void => {
     const storage = browserStorage();
-    if (storage !== null && key !== null) saveRecordCache(storage, key, records.slice(-RECORD_CACHE_LIMIT));
+    if (cacheEnabled && storage !== null && key !== null) saveRecordCache(storage, key, records.slice(-RECORD_CACHE_LIMIT));
   };
 
   const handle = (e: ConnectionEvent): void => {
@@ -86,10 +93,11 @@ export const useSession = create<SessionState>()((set, get) => {
     ...EMPTY,
     records: [],
     toasts: [],
-    attach({ key, connection, host }) {
+    attach({ key, connection, host, cacheRecords = true }) {
       get().detach();
+      cacheEnabled = cacheRecords;
       const storage = browserStorage();
-      const cached = storage === null ? [] : loadRecordCache(storage, key);
+      const cached = storage === null || !cacheRecords ? [] : loadRecordCache(storage, key);
       set({ ...EMPTY, key, connection, host: host ?? null, records: cached, toasts: get().toasts });
       unsubscribe = connection.subscribe(handle);
     },

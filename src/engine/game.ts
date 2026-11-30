@@ -1,7 +1,7 @@
 import { applyBid, biddingOutcome, initialBidding } from './bidding';
 import { applyDoubling, openDoubling } from './doubling';
 import { validateDeclaration } from './declaration';
-import { deal } from './deck';
+import { deal, type Deal } from './deck';
 import { playCard } from './play';
 import {
   assertNever,
@@ -20,7 +20,12 @@ import {
 export { enumerateActions, getLegal, type Legal } from './legal';
 
 export function newGame(seed: number, options: GameOptions = DEFAULT_GAME_OPTIONS): GameState {
-  const { hands, skat } = deal(seed);
+  return gameFromDeal(deal(seed), options);
+}
+
+/** The state at the start of the bidding for given hands and Skat (tutorial; not validated, see dealCheck). */
+export function gameFromDeal(dealt: Deal, options: GameOptions = DEFAULT_GAME_OPTIONS): GameState {
+  const { hands, skat } = dealt;
   return {
     phase: 'bidding',
     hands,

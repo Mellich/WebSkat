@@ -1,9 +1,11 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
 import { createFakeNetwork } from '../../net/fake';
 import { createHost } from '../../net/host';
 import { createClient } from '../../net/client';
 import { LEAVE_CLOSE_DELAY_MS } from '../../net/constants';
 import { createTable } from '../../table';
+import type { ConnectionEvent, GameConnection } from '../../net';
 import { useSession } from './session';
 
 const KEY = 'ABCD-EFGH';
@@ -64,5 +66,46 @@ describe('session store', () => {
     vi.advanceTimersByTime(LEAVE_CLOSE_DELAY_MS);
     vi.useRealTimers();
     host.stop();
+  });
+
+  describe('cacheRecords', () => {
+    /** A connection that lets the test push events to the store. */
+    function recordingConnection(): { connection: GameConnection; push: (e: ConnectionEvent) => void } {
+      let listener: ((e: ConnectionEvent) => void) | null = null;
+      const connection: GameConnection = {
+        playerId: () => 'you',
+        send: () => undefined,
+        subscribe: (l) => {
+          listener = l;
+          return () => undefined;
+        },
+        leave: () => undefined,
+        close: () => undefined,
+      };
+      return {
+        connection,
+        push: (e) => {
+          listener?.(e);
+        },
+      };
+    }
+
+    it('writes received records to localStorage by default', () => {
+      window.localStorage.clear();
+      const { connection, push } = recordingConnection();
+      useSession.getState().attach({ key: KEY, connection });
+      push({ t: 'records', records: [] });
+      expect(window.localStorage.getItem(`webskat.records.${KEY}`)).not.toBeNull();
+      useSession.getState().detach();
+    });
+
+    it('keeps records out of localStorage when cacheRecords is off', () => {
+      window.localStorage.clear();
+      const { connection, push } = recordingConnection();
+      useSession.getState().attach({ key: KEY, connection, cacheRecords: false });
+      push({ t: 'records', records: [] });
+      expect(window.localStorage.getItem(`webskat.records.${KEY}`)).toBeNull();
+      useSession.getState().detach();
+    });
   });
 });

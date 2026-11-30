@@ -45,6 +45,9 @@ replaced player receives only `kicked`. Invite codes are host-only secrets, like
 returned to the host's own UI by `host.invite`, stored in the host snapshot and travel only in the
 invite link; they are never in a view, record or broadcast.
 
+The tutorial hint (`suggestAction`, `src/table/tutorial/hint.ts`) uses only the human's own `BotView`
+(`botAction` for the seat), the same rule as the bots: it never reads other hands.
+
 ## 3. Where it is enforced
 
 - `src/table/view.ts` (`viewFor`) and `src/table/viewGame.ts` (`gameViewFor`) build every view

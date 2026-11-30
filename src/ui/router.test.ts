@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseRoute, tableHash } from './router';
+import { parseRoute, tableHash, tutorialHash } from './router';
 
 describe('parseRoute', () => {
   it.each([
@@ -31,5 +31,23 @@ describe('parseRoute', () => {
   it('builds the hash for a table key, with an optional invite', () => {
     expect(tableHash('abcd efgh')).toBe('#/t/ABCDEFGH');
     expect(tableHash('abcd efgh', 'wxyz-2345')).toBe('#/t/ABCDEFGH?invite=WXYZ2345');
+  });
+});
+
+describe('tutorial routes', () => {
+  it.each([
+    ['#/tutorial', { kind: 'tutorial' }],
+    ['#/tutorial/suit', { kind: 'tutorial-lesson', lesson: 'suit', basics: false }],
+    ['#/tutorial/grand?basics=1', { kind: 'tutorial-lesson', lesson: 'grand', basics: true }],
+    ['#/tutorial/basics?basics=1', { kind: 'tutorial-lesson', lesson: 'basics', basics: false }],
+    ['#/tutorial/poker', { kind: 'tutorial' }],
+  ])('parses %s', (hash, route) => {
+    expect(parseRoute(hash)).toEqual(route);
+  });
+
+  it('builds the tutorial hashes', () => {
+    expect(tutorialHash()).toBe('#/tutorial');
+    expect(tutorialHash('suit')).toBe('#/tutorial/suit');
+    expect(tutorialHash('null', true)).toBe('#/tutorial/null?basics=1');
   });
 });

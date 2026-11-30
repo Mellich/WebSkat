@@ -27,7 +27,8 @@ API). Tests: `docs/dev/testing.md`.
 | `types.ts` | `Suit`, `Rank`, `CardId`, `Role`/`ROLES`, `Declaration`, `GamePhase`, `BiddingState`, `GameAction`, `GameOptions`/`DEFAULT_GAME_OPTIONS`, `GameState`, `GameResult`, `GameErrorCode`, `Result`, `ok`, `err`, `assertNever` |
 | `cards.ts` | `SUITS`, `RANKS`, `ALL_CARDS`, `card`, `suitOf`, `rankOf`, `isCardId`, `cardPoints`, `sumPoints`, `sortHand` |
 | `rng.ts` | `mulberry32(seed)`, `shuffle(items, seed)` |
-| `deck.ts` | `deal(seed)` → hands + Skat |
+| `deck.ts` | `deal(seed)` → hands + Skat, `Deal` type |
+| `dealCheck.ts` | `cardsComplete(hands, skat)`, `validateDeal(deal)`: a deal of 32 different valid cards (tutorial deals; also used by `playingState.ts`) |
 | `trump.ts` | `PlayMode`, `modeOf`, `isTrump`, `effectiveSuit`, `cardStrength`, `trickWinner`, `legalCards` |
 | `spitzen.ts` | `countSpitzen(twelve, mode)` |
 | `values.ts` | `SUIT_BASE`, `GRAND_BASE`, `nullValue`, `baseValue`, `BID_VALUES`, `gameMultiplier`, `declarationFloorValue` |
@@ -38,7 +39,7 @@ API). Tests: `docs/dev/testing.md`.
 | `scoring.ts` | `computeScore` (numbers in, for tests), `scoreGame`, `skatPointsForDeclarer` |
 | `legal.ts` | `Legal`, `getLegal`, `enumerateActions` (re-exported by `game.ts`; not in `index.ts`) |
 | `doubling.ts` | `openDoubling`, `applyDoubling`, `defendersOf`: the Kontra/Re window after the declaration (skat-rules §14) |
-| `game.ts` | `newGame(seed, options)`, `applyAction` (the reducer), `isFinished` |
+| `game.ts` | `newGame(seed, options)`, `gameFromDeal(deal, options)` (dealt hands, no shuffle), `applyAction` (the reducer), `isFinished` |
 | `playingState.ts` | `PlaySetup`, `playingStateFrom(setup)`: the state at the first card from known cards (analysis; no seed, no bidding) |
 | `index.ts` | public re-exports |
 | `testing.ts` | test helpers (`hand`, `stateWith`, `apply`, `run`, `afterBidding`, …) |

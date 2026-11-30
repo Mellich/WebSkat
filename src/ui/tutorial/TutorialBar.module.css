@@ -1,0 +1,26 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 6px 12px;
+  background-color: var(--panel-solid);
+  border-bottom: 1px solid var(--panel-edge);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.9rem;
+}

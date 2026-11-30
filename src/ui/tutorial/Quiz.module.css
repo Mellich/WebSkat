@@ -1,0 +1,46 @@
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--panel-edge);
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.quiz p {
+  margin: 0;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.options button {
+  min-height: 44px;
+}
+
+/* Feedback of the chosen option: the analysis colours (tokens.css). */
+.correct {
+  background-color: var(--analysis-good);
+}
+
+.wrong {
+  background-color: var(--analysis-bad);
+}
+
+.good {
+  color: var(--analysis-good);
+  font-weight: 600;
+}
+
+.bad {
+  color: var(--ink);
+}

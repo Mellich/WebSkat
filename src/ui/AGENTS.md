@@ -32,10 +32,31 @@ screen, `docs/ui-game-screen.md`. Stats UI: `docs/statistics.md` §3. Test ids: 
 
 | Path | Contents |
 |---|---|
-| `router.ts` | `Route` (table route carries `invite`; `analysis` carries the raw `g` data), `parseRoute`, `useRoute`, `navigate`, `tableHash(key, invite?)` |
+| `router.ts` | `Route` (table route carries `invite`; `analysis` carries the raw `g` data; `tutorial`, `tutorial-lesson`), `parseRoute`, `useRoute`, `navigate`, `tableHash(key, invite?)`, `tutorialHash(lesson?, basics?)` |
 | `version.ts` | `APP_VERSION` (from `package.json` via Vite `define __APP_VERSION__`; `docs/dev/versioning.md`) |
 | `changelog/` | `changelogText.ts` (`CHANGELOG.md?raw`), `parseChangelog.ts` (`parseChangelog`, `splitInlineCode`, `parseSemver`); `changelog.test.ts` checks the changelog against `APP_VERSION` |
 | `screens/ChangelogScreen.tsx` | `#/changelog`: releases from `CHANGELOG.md`, translated headings |
+| `tutorial/lessonIds.ts` (+ test) | `LESSON_IDS`, `LessonId`, `isLessonId`, `PICKER_LESSONS`, `nextLesson`, `LESSON_KEYS` (title and short text keys per lesson) |
+| `tutorial/TutorialCard.tsx` (+ css) | the Home card `open-tutorial`; accent highlight until `tutorialSeen` |
+| `tutorial/TutorialPicker.tsx` (+ css, test) | `#/tutorial`: five lesson tiles, "basics first" switch (default `!tutorialSeen`), scoring and home buttons |
+| `tutorial/tutorialTable.ts` (+ test) | `startTutorialTable(scenario, humanName, tableName)`: the tutorial table on the fake network, attached to the session with `cacheRecords: false`; `enableRandomDeals()` for free play |
+| `tutorial/tutorialConnection.ts` (+ test) | `withInterceptor(connection, { onReady, onAbort })`: `ready` and `abort-game` go to the lesson, everything else is forwarded |
+| `tutorial/TutorialGame.tsx` (+ css, test) | a lesson's game: bar, hint provider, `CoachLayer`, the normal `GameScreen` on the wrapped connection; modes `lesson`, `end`, `free` |
+| `tutorial/TutorialBar.tsx` (+ css) | the lesson title, the coach switch (`tutorial-coach-toggle`), "End lesson" (`tutorial-exit`) |
+| `tutorial/CoachLayer.tsx` (+ css, test) | seen dialogs (local state), `nextCoachStep`, the coach dialog (`coach-dialog`, `coach-ok`) and the `TipBar` |
+| `tutorial/TipBar.tsx` (+ css, test) | the tip line (`tutorial-tip`) and the Hint button (`tutorial-hint`, enabled on the human's turn) |
+| `tutorial/hintText.ts` (+ test) | `hintText(action, t)`: one exhaustive switch, the action in words |
+| `tutorial/hintContext.ts` | `HintState`, `HintCardsProvider`, `useHintCards()` (empty outside the tutorial; `GameScreen` highlights these cards) |
+| `tutorial/LessonEndDialog.tsx` (+ css, test) | the end of a lesson: result text and the buttons `lesson-end-*` |
+| `tutorial/TutorialScreen.tsx` (+ css, test) | `#/tutorial/<lesson>`: the slides of the lesson (`basics=1` puts the basics first), then the game (step 08); slide lessons finish to the picker and set `tutorialSeen`; keyed by lesson in `App.tsx` |
+| `tutorial/SlideDeck.tsx` (+ css, test) | the slides in the shared `Dialog`: Back/Next, progress, Skip, arrow keys, the quiz keyed by slide |
+| `tutorial/SlideVisual.tsx` (+ css) | one visual per slide kind (cards, trick, points table, values table, bids, roles); numbers from the engine |
+| `tutorial/Quiz.tsx` (+ css, test) | one multiple-choice question; feedback in a `role="status"` line, Try again resets; never blocks Next |
+| `tutorial/lessonTypes.ts` | `Slide`, `SlideVisual`, `QuizQuestion`, `CoachContext`, `CoachStep`, `Lesson`, `Params` (lesson data types) |
+| `tutorial/triggers.ts` (+ test) | pure readers of a `CoachContext`: `phaseIs`, `myTurn`, `amDeclarer`, `tricksDone`, `cardsInTrick`, `mustFollow`, `myBidEvents`, `canClaim`, `canHold`, `playedResult`, `iWon`, `partnerId`, `nameOf`, `lastPasserId` |
+| `tutorial/coach.ts` (+ test) | `nextCoachStep(lesson, ctx, seen)`: first unseen dialog, first matching tip (lesson tips, then common) |
+| `tutorial/lessons/` | the lesson data: `basics.ts`, `scoring.ts` (slides), `suit.ts`, `grand.ts`, `null.ts`, `defense.ts` (slides and coach steps), `common.ts` (`COMMON_TIPS`, `cardIds`, `cardTrio`), `index.ts` (`LESSONS`) |
+| `tutorial/lessons.test.ts`, `lessons.play.test.ts` | data checks (ids, quiz indices, card ids, keys, dealt hands) and the play-through of the four game lessons with the hints: the order of the coach dialogs |
 | `analysis/link.ts` (+ test) | `encodeAnalysis`, `decodeAnalysis` (zod + `validateInput`, never throws), `analysisHash`, `analysisUrl`, `openAnalysis` (new tab) |
 | `analysis/inputSchema.ts` | `AnalysisInputSchema` (zod) for the link data |
 | `analysis/AnalysisScreen.tsx` (+ css, test) | `#/analysis`: decodes the link once, summary line, `DealOverview`, `AnalysisReplay` (not for passed-in games); optional `workerFactory` prop for tests |
@@ -63,7 +84,7 @@ screen, `docs/ui-game-screen.md`. Stats UI: `docs/statistics.md` §3. Test ids: 
 | `screens/Home.tsx` | start page: name, rejoin/resume, create, join by key, public list, About |
 | `screens/TableScreen.tsx` | `#/t/KEY`: name form, `openTable(key, name, invite)`, TopBar, connection banner (Retry for `TIMEOUT`), lobby or game |
 | `screens/TableLobby.tsx` | key + copy, seats, bot strength selects, Add bot, Start, Kick |
-| `game/GameScreen.tsx` (+ `.module.css`) | in-game grid (portrait, side layout, compact extras), bid bubbles, phase panel overlay, hand, result |
+| `game/GameScreen.tsx` (+ `.module.css`) | in-game grid (portrait, side layout, compact extras), bid bubbles, phase panel overlay, hand (highlights the tutorial hint, `useHintCards`), result |
 | `game/phasePanelContent.tsx` | `phasePanelContent(...)`: the panel content per phase (bidding, Skat, discard, declare, Kontra/Re) or null |
 | `game/PanelInfo.tsx` (+ `PhasePanel.module.css`) | the panel's info block: what the covered status row says and the panel needs (declarer, Bock, reconnect wait, Abort) |
 | `game/StatusArea.tsx` (+ `.module.css`) | status line row, declarer summary (`bid-summary`), Bock line (`bock-info`), sitting-out line |
@@ -92,7 +113,7 @@ screen, `docs/ui-game-screen.md`. Stats UI: `docs/statistics.md` §3. Test ids: 
 | `net/actions.ts` | `hostTable`, `openTable`, `resumeHostedTable`, `leaveTable` |
 | `net/transport.ts` | `getTransport()` (one Trystero transport per page) |
 | `i18n/` | `en.ts` (source, `TranslationKey`), `de.ts`, `index.ts` (`translate`, `useT`, `translateNow`, `Language`) |
-| `i18n/parts/` | `enApp`, `enGame`, `enPanels` and their `de*` twins: the dictionary split (each key in one part) |
+| `i18n/parts/` | `enApp`, `enGame`, `enPanels`, `enAnalysis`, `enLog`, `enTutorial`, `enTutorialBasics`, `enTutorialLessons` and their `de*` twins: the dictionary split (each key in one part) |
 | `styles/` | `tokens.css` (colors, `--card-w`…), `global.css` |
 | `dev/` | `DevLocal.tsx` + `localTable.ts` (`#/dev/local`), `Gallery.tsx` (`#/dev/gallery`) |
 | `*.test.ts(x)` | component/hook tests (jsdom pragma) and pure UI helper tests |

@@ -25,6 +25,7 @@ Read first: `docs/dev/e2e.md` (setup, specs, robot, layout test, test ids).
 | `geberskat.spec.ts` | B: public table, four players, dealer sits out, rotation after one game |
 | `reconnect.spec.ts` | C: client reload, start-page rejoin, host reload + resume |
 | `layout.spec.ts` | D: `#/dev/local?seed=6&bots=easy` at 7 viewports, every phase fits without scrolling |
+| `tutorial.spec.ts` | Tutorial: picker, basics quiz, suit lesson with hint and robot, lesson end, free play, no stored records; grand lesson layout at 360×640 |
 
 ## Commands
 

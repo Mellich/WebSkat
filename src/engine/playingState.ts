@@ -1,13 +1,12 @@
 // Builds the GameState at the first card of a played game or a Ramsch from known cards (analysis).
 // Bidding, Kontra/Re and the Skat decision are not replayed: the caller passes their outcome.
 
-import { isCardId } from './cards';
+import { cardsComplete } from './dealCheck';
 import { initialBidding } from './bidding';
 import { validateDeclaration } from './declaration';
 import {
   err,
   ok,
-  ROLES,
   type CardId,
   type Declaration,
   type DoubleLevel,
@@ -31,9 +30,7 @@ export interface PlaySetup {
 
 /** All 32 cards exactly once, each a valid card id (10 per hand, 2 in the Skat). */
 function checkCards(setup: PlaySetup): Result<never, GameErrorCode> | null {
-  const all = [...ROLES.flatMap((role) => setup.hands[role]), ...setup.skat];
-  const sizes = ROLES.every((role) => setup.hands[role].length === 10) && setup.skat.length === 2;
-  if (!sizes || !all.every((c) => isCardId(c)) || new Set(all).size !== all.length) {
+  if (!cardsComplete(setup.hands, setup.skat)) {
     return err('UNKNOWN_CARD', 'Each player needs 10 different cards and the Skat 2 cards of the deck.');
   }
   return null;

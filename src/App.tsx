@@ -17,6 +17,17 @@ const AnalysisScreen = lazy(async () => {
   return { default: module.AnalysisScreen };
 });
 
+// The Skat tutorial is loaded only when its routes open (docs/plans/tutorial).
+const TutorialPicker = lazy(async () => {
+  const module = await import('./ui/tutorial/TutorialPicker');
+  return { default: module.TutorialPicker };
+});
+
+const TutorialScreen = lazy(async () => {
+  const module = await import('./ui/tutorial/TutorialScreen');
+  return { default: module.TutorialScreen };
+});
+
 // Development-only screens. The conditions are constants in production builds, so the lazy
 // imports are removed from the bundle.
 const DevGallery = import.meta.env.DEV
@@ -47,6 +58,11 @@ export function App() {
         return <ChangelogScreen />;
       case 'analysis':
         return <AnalysisScreen data={route.data} />;
+      case 'tutorial':
+        return <TutorialPicker />;
+      case 'tutorial-lesson':
+        // keyed by lesson: every lesson starts with its slides again
+        return <TutorialScreen key={`${route.lesson}-${String(route.basics)}`} lesson={route.lesson} basics={route.basics} />;
       case 'home':
         return <Home />;
       default: {

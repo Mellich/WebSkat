@@ -232,6 +232,27 @@ from a finished game's view (no network, no storage).
 - `runBots` loops `botStep` up to `maxSteps` (default 100 000).
 - The host calls `botStep` itself after each command (`networking.md` §5). Strategies: `bots.md`.
 
+## 7a. Tutorial table (`src/table/tutorial/`, plan `docs/plans/tutorial/`)
+
+- `tutorialTable(setup)` builds a table in memory: the human (`TUTORIAL_HUMAN_ID`) is host and seat 0,
+  two bots at level normal, the rules of the lesson, and game 1 already running from a **fixed deal**
+  (`gameFromDeal`, `validateDeal`). The human sits in the role `setup.humanRole` (dealer seat chosen by
+  a switch). Bots act until a human must (`runBots` with `mulberry32(TUTORIAL_BOT_SEED)`). It is never
+  sent over the network and has no snapshot; the UI host is `createHost` on the fake network.
+- `suggestAction(state, playerId, script)` is the hint: the lesson's `TutorialScript` while it is
+  legal (bid up to `maxBid`, hold, claim, Skat, discard, declaration; no Kontra or Re), otherwise the
+  Normal bot's choice from the human's own `BotView`. It returns `null` when the player is not on turn
+  or the game is over. Every hint is legal.
+- The four lessons' deals are `SCENARIOS` (`scenarios.ts`), tested in `scenarios.test.ts` by
+  following the hints to the end:
+
+  | Id | Human | Game | What the lesson shows |
+  |---|---|---|---|
+  | `suit` | middlehand, bids 18 | Hearts | bidding, Skat pickup, discard, Farbspiel won |
+  | `grand` | forehand, claims (plays for 18) | Grand | claim stage, Schwarz, value 144 |
+  | `null` | forehand, holds | Null | hold, Null won at 22 |
+  | `defense` | middlehand, passes | Diamonds by the bot forehand, Kontra on | defenders, Kontra window, defenders win |
+
 ## 8. Test helpers (test-only, not exported from `index.ts`)
 
 - `src/table/testing.ts`: `tableWith(count, {bots?, maxSeats?})`, `ctxFor(seed, now?)`,

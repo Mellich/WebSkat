@@ -20,6 +20,8 @@ No router library. `useRoute()` reads `location.hash` (`useSyncExternalStore`);
 | `#/dev/gallery` | `dev-gallery` | `dev/Gallery.tsx` (DEV builds only, else Home) |
 | `#/changelog` | `changelog` | `screens/ChangelogScreen.tsx` (all builds) |
 | `#/analysis?g=<base64url>` | `analysis` (`data` = the raw `g` value or null) | `analysis/AnalysisScreen.tsx`, lazy (all builds). The link carries the whole finished game (`analysis/link.ts`, validated by `analysis/inputSchema.ts`); no storage or network. Step 05 stub, the screen is filled in step 07 (`docs/plans/analysis/`) |
+| `#/tutorial` | `tutorial` | `tutorial/TutorialPicker.tsx`: lesson picker, lazy (all builds) |
+| `#/tutorial/<lesson>`, `?basics=1` | `tutorial-lesson` (`lesson`, `basics`; unknown ids go to the picker) | `tutorial/TutorialScreen.tsx`, lazy (all builds). `basics=1` puts the basics slides first (ignored for `basics`). The slides, then the guided game, lesson end and free play (§12; `docs/plans/tutorial/`) |
 
 `App` also renders `<Toasts />` (toasts vanish after 4.5 s or on click) and, on every route except
 `changelog`, `<VersionBadge />`: `v<version>` fixed in the bottom left corner (`app-version`, small,
@@ -42,6 +44,8 @@ Top to bottom:
 1. Logo (`public/skatastisches-logo.png`, `alt=""`) and title (`home.title`: "Skatastic Online
    Tournament System" / "Skatastisches Onlineturniersystem").
 2. Name input (stored in settings; 1–20 chars; required for create/join).
+2a. "Learn Skat" card (`tutorial/TutorialCard.tsx`, `open-tutorial`) → `#/tutorial`. Its button is
+   highlighted (accent border) while `settings.tutorialSeen` is false. No name is needed.
 3. "Rejoin" card when a client session (`webskat.session`) or host snapshots
    (`webskat.host.*`) exist: "Rejoin table KEY" and "Resume hosted table KEY" buttons.
 4. **Create a table**: table name (default "<name>'s table", max 40), "List publicly". No seat count, no bot strength. Calls `hostTable` and opens `#/t/KEY` (`create-table`).
@@ -133,6 +137,9 @@ table (`closed` to everyone) and forgets its snapshot.
   `status`, `reason`, `view`, `records`, `toasts`; actions `attach`, `detach`, `toast`, `dismiss`.
   Updated only from `ConnectionEvent`s. Error events become toasts via `errorText(code, message)`.
   Records are cached per table key (`webskat.records.<KEY>`, last 500) and loaded on `attach`.
+  `attach(..., { cacheRecords: false })` (the tutorial) keeps that table's records out of
+  localStorage. Attaching a tutorial table replaces the attached one, as any `attach` does; a hosted
+  real table keeps its snapshot and can be resumed from Home.
 - `useSettings` (`store/settings.ts`): the settings of §6 + `update(patch)` (saves at once).
 - Local UI state (selected card, open dialog, trick hold) stays in components and is never sent.
 
@@ -151,6 +158,7 @@ settings stay selects. Every change is saved at once.
 | `trickDisplayMs` | 0, 300, 600, 1000, 2000 (600) | yes (`setting-trick-display`, "Show finished trick") |
 | `scoring` | `seeger` \| `standard` (`standard`) | yes (also the toggle in Stats; the result dialog reads it) |
 | `bidBubbleMs` | 0, 500, 1000, 2000, 3000 (1000) | yes (`setting-bid-bubble`, "Show bids as speech bubbles"); each viewer's own, no host pacing |
+| `tutorialSeen` | boolean (`false`) | no. Set when a tutorial lesson is finished (step 08); it sets the default of "Explain the basics first" and the Home highlight |
 Stored under `webskat.settings`, parsed with zod; invalid data → defaults. Migration: an old
 `botDelayMs` value is copied to `trickDisplayMs`.
 
@@ -183,7 +191,12 @@ blocked) and the `persist/*` modules. Values are validated on read.
 - The dictionaries are split into `i18n/parts/`: `enApp.ts` / `deApp.ts` (app, common, home, about,
   table, lobby, topbar, error), `enGame.ts` / `deGame.ts` (cards, bidding, declarations, results,
   tricks, Skat, sitting out, bubbles, summary), `enPanels.ts` / `dePanels.ts` (stats, settings, bot
-  strengths). `en.ts` and `de.ts` only merge them. A key belongs to exactly one part (tested).
+  strengths), `enAnalysis.ts` / `deAnalysis.ts` (game analysis), `enLog.ts` / `deLog.ts` (game log),
+  and the tutorial: `enTutorial.ts` / `deTutorial.ts` (entry points, picker, coach, hints, lesson end),
+  `enTutorialBasics.ts` / `deTutorialBasics.ts` (the `basics` and `scoring` slides),
+  `enTutorialLessons.ts` / `deTutorialLessons.ts` (the suit, grand, null and defense lessons). `en.ts`
+  and `de.ts` only merge them. A key belongs to exactly one part (tested). The tutorial texts follow
+  `docs/plans/tutorial/research.md` §3 (the facts) and the rules in `docs/skat-rules.md`.
 - `useT()` returns `t(key, params)` bound to the current language; `{name}` placeholders.
   `translateNow` for non-React code.
 - **Every visible string goes through `t`.** Add each key to both files.
@@ -297,3 +310,36 @@ invalid data shows `analysis.invalid`.
 Layout: mobile first, one column. From 900 px the board is left and the controls, scores or result
 are right (`AnalysisReplay.module.css`). Every card button has an `aria-label` with the card name and
 its win rate; tap targets are at least 44 px. The worker and its hook are described above.
+
+## 12. Tutorial (`tutorial/`, plan `docs/plans/tutorial/`)
+
+- Routes (§1): `#/tutorial` is the lesson picker (`TutorialPicker`): five tiles (basics, suit, grand,
+  null, defense), the switch "Explain the basics first" (default: on until a lesson was finished), and
+  the footer with "Scoring and extras" and "Back to the start page". The Home card `TutorialCard`
+  (§2, item 2a) opens it.
+- `#/tutorial/<lesson>` (`TutorialScreen`) shows the lesson's slides in `SlideDeck`: Back/Next, a
+  progress line, Skip, arrow keys, and per slide an optional picture (`SlideVisual`) and quiz
+  (`Quiz`). With `basics=1` the basics slides come first. The numbers in the pictures come from the
+  engine (card points, base values, Null values, bid values), never typed in.
+- The slides of `basics` and `scoring` are the whole lesson; finishing them sets
+  `settings.tutorialSeen` (§6). The game lessons go on to the guided game (step 08).
+- The lesson data (texts, slides, coach steps) lives in `tutorial/lessons/` and its texts in
+  `i18n/parts/enTutorial*.ts` (§9). The coach logic is pure (`coach.ts`, `triggers.ts`, §4 of
+  `docs/plans/tutorial/06`).
+- **Guided game** (`TutorialScreen` → `TutorialGame`, steps 08 of `docs/plans/tutorial/`): after the
+  slides, the lesson's game runs on this browser on the in-memory network (`tutorialTable.ts`,
+  `startTutorialTable`: the fixed deal, two Normal bots, `TUTORIAL_BOT_SEED`; no snapshot, no
+  advertisement, no saved records). The normal `GameScreen` is used unchanged, with the connection
+  wrapped by `tutorialConnection.ts`: `ready` ends the game for the lesson (the end dialog), `abort-game`
+  starts the lesson again, everything else reaches the host.
+- On top of the game: `CoachLayer` (the tip line `TipBar` and, the first time a moment comes, a coach
+  dialog; "Got it" or Esc marks it seen; the coach switch in `TutorialBar` hides the dialogs only).
+  The **Hint** button asks `suggestAction` (table) and shows the text (`hintText.ts`); a card to play
+  is highlighted in the hand through `HintCardsProvider` (`hintContext.ts`; `GameScreen` reads it).
+  Hints stay until the view changes.
+- `LessonEndDialog`: the result of the game (won or lost), then next lesson, repeat, "Keep playing
+  freely" (game lessons), scoring, all lessons. "Keep playing freely" calls `enableRandomDeals()` and
+  sends the real `ready`: from then on the deals are random, the lesson's coach is off, the tips and the
+  hint stay on (with the common tips only; the lesson's own tips describe the fixed deal).
+- Entering the end of any lesson sets `settings.tutorialSeen` (§6). The lesson end is shown over the
+  finished table; the screen is keyed by lesson (`App.tsx`), so a new lesson starts fresh.

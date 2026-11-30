@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { isValidKey, normalizeKey } from '../net';
 import type { BotLevel } from '../table';
+import { isLessonId, type LessonId } from './tutorial/lessonIds';
 
 export type Route =
   | { readonly kind: 'home' }
@@ -10,7 +11,9 @@ export type Route =
   | { readonly kind: 'dev-local'; readonly seed: number | null; readonly players: number; readonly bots: BotLevel }
   | { readonly kind: 'dev-gallery' }
   | { readonly kind: 'changelog' }
-  | { readonly kind: 'analysis'; readonly data: string | null };
+  | { readonly kind: 'analysis'; readonly data: string | null }
+  | { readonly kind: 'tutorial' }
+  | { readonly kind: 'tutorial-lesson'; readonly lesson: LessonId; readonly basics: boolean };
 
 export function parseRoute(hash: string): Route {
   const [path = '', query = ''] = hash.replace(/^#/, '').split('?', 2);
@@ -29,6 +32,14 @@ export function parseRoute(hash: string): Route {
   if (path === '/dev/gallery') return { kind: 'dev-gallery' };
   if (path === '/changelog') return { kind: 'changelog' };
   if (path === '/analysis') return { kind: 'analysis', data: new URLSearchParams(query).get('g') };
+  const tutorial = /^\/tutorial(?:\/([^/]*))?$/.exec(path);
+  if (tutorial !== null) {
+    const id = tutorial[1] ?? '';
+    if (!isLessonId(id)) return { kind: 'tutorial' };
+    // the basics lesson is the basics: the flag has no meaning there
+    const basics = id !== 'basics' && new URLSearchParams(query).get('basics') === '1';
+    return { kind: 'tutorial-lesson', lesson: id, basics };
+  }
   const table = /^\/t\/([^/]+)$/.exec(path);
   const raw = table?.[1];
   if (raw !== undefined && isValidKey(decodeURIComponent(raw))) {
@@ -62,4 +73,10 @@ export function navigate(hash: string): void {
 export function tableHash(key: string, invite?: string): string {
   const query = invite === undefined ? '' : `?invite=${normalizeKey(invite)}`;
   return `#/t/${normalizeKey(key)}${query}`;
+}
+
+/** `#/tutorial`, `#/tutorial/<lesson>`, or `#/tutorial/<lesson>?basics=1` (the basics slides first). */
+export function tutorialHash(lesson?: LessonId, basics = false): string {
+  if (lesson === undefined) return '#/tutorial';
+  return `#/tutorial/${lesson}${basics && lesson !== 'basics' ? '?basics=1' : ''}`;
 }

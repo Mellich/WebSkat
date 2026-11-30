@@ -39,6 +39,7 @@ npx playwright test -g "fits phone"    # tests whose title matches
 | `reconnect.spec.ts` (C) | Client reload mid-game gets seat and hand back; start page goes back to the stored table; host reload resumes and clients reconnect to the same game; a client that leaves the lobby disappears from the host's seats | — |
 | `layout.spec.ts` (D) | Offline `#/dev/local?seed=6&bots=easy` at 12 viewports; checks every phase (§5) | — |
 | `version.spec.ts` | The version label sits bottom left on Home and opens `#/changelog` in a new tab; the newest release is the shown version | ~5 s |
+| `tutorial.spec.ts` | Offline, no relay: picker, basics quiz, suit lesson with a hint, the robot plays the game, lesson end, free play, nothing stored in localStorage; the grand lesson fits 360×640 with the tip line and the first card in view | ~20 s |
 | `replace.spec.ts` | Host replaces a player who is gone by a waiting player (Players dialog, `replace-with`); a disconnected player takes its seat back through the invite link from Players | ~40 s |
 
 ## 4. Helpers (`e2e/helpers.ts`, `e2e/robot.ts`)
@@ -86,7 +87,10 @@ viewer win the bidding.
 | Every screen | `app-version` (version link, opens `#/changelog` in a new tab) |
 | Changelog | `changelog`, `changelog-release` |
 | Analysis | `analysis-screen`, `analysis-invalid`, `analysis-deal`, `analysis-board`, `analysis-seat-<role>` (`aria-current` on the player to move), `analysis-card-<CardId>` (playable cards only), `analysis-trick`, `analysis-start`, `analysis-back`, `analysis-forward`, `analysis-end`, `analysis-play-best`, `analysis-reset`, `analysis-real-hands`, `analysis-epsilon`, `analysis-pause`, `analysis-status`, `analysis-variant`, `analysis-scores`, `analysis-score-<CardId>`, `analysis-tricks`, `analysis-trick-<n>`, `analysis-result` |
-| Home | `create-table`, `join-key-input`, `join-invite-input`, `join-submit`, `public-table`, `public-join` |
+| Home | `create-table`, `join-key-input`, `join-invite-input`, `join-submit`, `public-table`, `public-join`, `open-tutorial` |
+| Tutorial picker | `tutorial-picker`, `tutorial-basics-first` (switch), `lesson-<id>` (`basics`, `suit`, `grand`, `null`, `defense`, `scoring`), `tutorial-home` |
+| Tutorial game | `tutorial-bar`, `tutorial-coach-toggle`, `tutorial-exit`, `coach-dialog`, `coach-ok`, `tutorial-tip`, `tutorial-hint`, `lesson-end`, `lesson-end-next`, `lesson-end-repeat`, `lesson-end-free`, `lesson-end-scoring`, `lesson-end-lessons` |
+| Tutorial slides | `tutorial-slides` (the dialog), `tutorial-slide-back`, `tutorial-slide-next`, `tutorial-slide-done` (last slide), `tutorial-slide-skip`, `tutorial-quiz-option-<i>` |
 | Table screen / TopBar | `connection-banner`, `connection-status`, `open-stats`, `open-log`, `open-players`, `open-settings`, `leave-table`, `retry-join` |
 | Game log dialog | `log-dialog`, `log-list`, `log-entry` (one per entry, oldest first) |
 | Players dialog | `players-dialog`, `players-row-<i>`, `replace-<i>`, `replace-with`, `replace-level`, `replace-confirm`, `players-kick-<i>`, `reinvite-<i>`, `invite-code`, `invite-link`, `players-pending`, `players-abort-game` |

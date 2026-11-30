@@ -1,0 +1,19 @@
+/* A full-height column: the bar and the tip line on top, the game fills the rest (no page scroll). */
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height: 0;
+  overflow: hidden;
+}
+
+.game {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.note {
+  padding: 16px;
+}

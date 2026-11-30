@@ -44,6 +44,14 @@ describe('settings persistence', () => {
     expect(loadSettings(storage, 'en').bidBubbleMs).toBe(2000);
   });
 
+  it('defaults tutorialSeen to false and keeps a stored true', () => {
+    expect(loadSettings(memoryStorage({}), 'en').tutorialSeen).toBe(false);
+    const old = { name: 'Anna', language: 'en', cardBack: 2, confirmPlay: 'auto', scoring: 'standard' };
+    expect(loadSettings(memoryStorage({ 'webskat.settings': JSON.stringify(old) }), 'en').tutorialSeen).toBe(false);
+    const seen = { ...old, tutorialSeen: true };
+    expect(loadSettings(memoryStorage({ 'webskat.settings': JSON.stringify(seen) }), 'en').tutorialSeen).toBe(true);
+  });
+
   it('uses standard scoring by default', () => {
     expect(defaultSettings('en').scoring).toBe('standard');
   });

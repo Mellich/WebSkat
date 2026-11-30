@@ -20,6 +20,14 @@ afterEach(() => {
   window.location.hash = '';
 });
 
+describe('Home tutorial card', () => {
+  it('opens the tutorial lesson picker', () => {
+    render(<Home />);
+    fireEvent.click(screen.getByTestId('open-tutorial'));
+    expect(window.location.hash).toBe('#/tutorial');
+  });
+});
+
 describe('Home form validation', () => {
   it('rejects an invalid table key before navigating', () => {
     useNameForTest('Anna');

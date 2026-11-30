@@ -1,0 +1,13 @@
+.screen {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.screen h1 {
+  margin: 0;
+}

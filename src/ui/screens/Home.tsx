@@ -14,6 +14,7 @@ import { loadSession } from '../persist/session';
 import { browserStorage } from '../persist/storage';
 import { navigate, tableHash } from '../router';
 import { useSettings } from '../store/settings';
+import { TutorialCard } from '../tutorial/TutorialCard';
 import styles from './Home.module.css';
 
 
@@ -122,6 +123,8 @@ export function Home() {
         </label>
         {message === null ? null : <p className={styles.error} role="alert">{message}</p>}
       </section>
+
+      <TutorialCard />
 
       {stored === null && hosted.length === 0 ? null : (
         <section className={styles.card}>
