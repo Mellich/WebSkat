@@ -85,7 +85,7 @@ npm run textures                     regenerate the felt stamp and the oak textu
 npm run relay                        local signaling relay (port 8787)
 npm run release -- X.Y.Z             release (only on request): version, commit, tag vX.Y.Z, publish + push gh-pages
 npm run publish:pages                build and prepare the gh-pages commit (no push)
-npm run publish:pages:dev            build and prepare an X.Y.Z-dev deploy into gh-pages/dev (no push, no version bump)
+npm run publish:pages:dev            build and prepare an X.Y.Z-<branch> deploy into gh-pages/dev (no push, no version bump)
 ```
 
 Dev pages (DEV builds): `#/dev/local?seed=N&players=3..6&bots=easy|normal|strong` (offline game

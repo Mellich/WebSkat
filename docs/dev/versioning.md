@@ -84,8 +84,9 @@ dev build instead of making a release:
 
 1. Commit pending work first (the publish script refuses a dirty `gh-pages` worktree) and run
    `npm run publish:pages:dev` on `main`. The script (`scripts/publish-gh-pages.mjs dev`) runs
-   `npm run check`, builds with `WEBSKAT_VERSION_SUFFIX=dev` (the app version becomes
-   `X.Y.Z-dev`, `vite.config.ts`) and updates **only the `dev/` subfolder** of `gh-pages`; the site
+   `npm run check`, builds with `WEBSKAT_VERSION_SUFFIX=<branch>` (the app version becomes
+   `X.Y.Z-<branch>`, e.g. `X.Y.Z-tutorial-claude`; the branch name is reduced to `[0-9A-Za-z-]` by
+   `scripts/dev-version-label.mjs`, a detached HEAD uses the short commit hash; `vite.config.ts`) and updates **only the `dev/` subfolder** of `gh-pages`; the site
    root keeps the last release.
 2. Push with `git push origin gh-pages`. The dev build is then reachable at
    `https://mellich.github.io/WebSkat/dev`.
