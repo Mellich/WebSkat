@@ -1,4 +1,4 @@
-import{r as e,t}from"./jsx-runtime-C-APMt95.js";import{_ as n}from"./index-BbMXCkcD.js";var r=`# Changelog
+import{r as e,t}from"./jsx-runtime-Ck2ouoQz.js";import{_ as n}from"./index-cftK2Ah_.js";var r=`# Changelog
 
 All notable changes to WebSkat are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
@@ -13,6 +13,8 @@ Versions before 0.7.0 were reconstructed from the git history.
 
 - Skat tutorial: "Learn Skat" on the start page opens five lessons. "The basics" explains cards, card points, tricks, following suit and the two parties with pictures and quick questions. The game lessons (suit game, Grand, Null, defending with Kontra and Re) explain the game type and then let you play one guided game against two bots with a prepared deal: a coach explains each step, a tip line says what to do, and "Hint" shows a good move. "Scoring and extras" explains game value, Spitzen, Hand, Schneider, Schwarz, overbidding and the table rules. After a lesson you can repeat it, go to the next one or keep playing freely.
 - Dev builds of unreleased work can be published next to the releases: \`npm run publish:pages:dev\` builds the current worktree with the version marked as \`-<branch>\` (the branch name, e.g. \`X.Y.Z-tutorial-claude\`) and updates only the \`dev/\` folder of the \`gh-pages\` branch, reachable at mellich.github.io/WebSkat/dev, without creating a version, a release commit or a tag.
+
+- Winter theme: a cozy Christmas look with falling snow (small, slow flakes), snow on the bottom edge, the top bar and the dialogs, a candy-cane rim around the felt with small Christmas trees in its corners, Santa hats on the opponents (the hat of the player on turn swings gently), twinkling fairy lights and a greeting on the start page. The Jacks, the card backs, the club logo and the felt stamp wear Santa hats and frost. "Look" in the settings (Display) is Automatic by default: the winter look in December and the usual tavern look in all other months. You can also force Winter or Tavern, and "Falling snow" turns the snow off. In the winter look the default card back is a Christmas tree with presents and a Santa hat. The animations stop when the system asks for reduced motion.
 
 ### Changed
 
