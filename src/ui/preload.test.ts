@@ -29,3 +29,12 @@ describe('preloadImages', () => {
     expect(load).toHaveBeenCalledWith(backUrl(0));
   });
 });
+
+describe('cardImageUrls in the winter theme', () => {
+  it('lists the winter Jacks and back', () => {
+    const urls = cardImageUrls(3, 'winter');
+    expect(urls).toHaveLength(ALL_CARDS.length + 1);
+    expect(urls).toContain(cardUrl('SJ', 'winter'));
+    expect(urls).toContain(backUrl(3, 'winter'));
+  });
+});

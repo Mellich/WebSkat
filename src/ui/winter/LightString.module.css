@@ -1,0 +1,83 @@
+.string {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: min(100%, 560px);
+  height: 26px;
+  margin: 0 auto 4px;
+  padding: 0 4px;
+  position: relative;
+  pointer-events: none;
+}
+
+/* The wire hangs between the first and the last bulb. */
+.string::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 22px;
+  border-bottom: 2px solid rgb(10 30 18 / 85%);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.bulb {
+  --glow: #ff5a5f;
+  position: relative;
+  width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 55% 55%;
+  background: var(--glow);
+  box-shadow: 0 0 8px 2px var(--glow);
+  animation: bulb 1.5s ease-in-out infinite;
+}
+
+.bulb:nth-child(4n + 2) {
+  --glow: #ffd166;
+}
+
+.bulb:nth-child(4n + 3) {
+  --glow: #5cc8ff;
+}
+
+.bulb:nth-child(4n) {
+  --glow: #7be495;
+}
+
+/* The bulbs hang along the sagging wire: the middle ones lower. */
+.bulb:nth-child(1),
+.bulb:nth-child(15) {
+  margin-top: 4px;
+}
+
+.bulb:nth-child(2),
+.bulb:nth-child(14) {
+  margin-top: 8px;
+}
+
+.bulb:nth-child(3),
+.bulb:nth-child(13) {
+  margin-top: 11px;
+}
+
+.bulb:nth-child(n + 4):nth-child(-n + 12) {
+  margin-top: 14px;
+}
+
+@keyframes bulb {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+}

@@ -100,3 +100,45 @@
     gap: 0;
   }
 }
+
+/* Winter theme: a Santa hat in front of the name; the pompom of the player on turn swings gently. */
+/* The hat takes no room (a zero-width anchor, the flex gap cancelled): the seat is exactly as tall as in the
+   tavern look, so the game screen still fits a small phone without scrolling. It sits on the first letter. */
+.hatAnchor {
+  position: relative;
+  align-self: flex-start;
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-right: -6px;
+}
+
+.hat {
+  position: absolute;
+  top: -0.75em;
+  left: -0.9em;
+  font-size: 0.95rem;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+
+.turn .hat {
+  animation: hat-swing 2.4s ease-in-out infinite;
+}
+
+@keyframes hat-swing {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn .hat {
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { Toasts } from './ui/components/Toast';
 import { VersionBadge } from './ui/components/VersionBadge';
+import { WinterLayer } from './ui/winter/WinterLayer';
 import { useRoute } from './ui/router';
 import { Home } from './ui/screens/Home';
 import { TableScreen } from './ui/screens/TableScreen';
@@ -76,6 +77,7 @@ export function App() {
       <Suspense fallback={null}>{screen}</Suspense>
       {route.kind === 'changelog' ? null : <VersionBadge />}
       <Toasts />
+      <WinterLayer />
     </>
   );
 }

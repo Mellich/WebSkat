@@ -1,0 +1,53 @@
+/* Above the page but never in the way: no pointer events, small and faint, slow. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flake,
+.glyph {
+  position: absolute;
+  top: -5vh;
+  left: var(--x);
+  opacity: var(--o);
+  animation: fall var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.flake {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgb(255 255 255 / 70%);
+}
+
+.glyph {
+  font-size: calc(var(--size) * 3);
+  line-height: 1;
+  font-weight: 400;
+  color: #e9f4ff;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(calc(var(--drift) * 0.4), 52vh, 0) rotate(120deg);
+  }
+
+  to {
+    transform: translate3d(var(--drift), 108vh, 0) rotate(240deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

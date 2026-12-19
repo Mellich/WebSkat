@@ -44,3 +44,33 @@ describe('SettingsDialog timing sliders', () => {
     expect(screen.getByText('2,4 s')).toBeTruthy();
   });
 });
+
+describe('SettingsDialog theme', () => {
+  it('switches between the tavern and the winter look and saves at once', () => {
+    useSettings.getState().update({ theme: 'winter', snow: true });
+    render(<SettingsDialog onClose={() => undefined} />);
+    expect(screen.getByTestId('setting-snow')).toBeTruthy();
+    fireEvent.click(screen.getByText('Tavern'));
+    expect(useSettings.getState().theme).toBe('classic');
+    expect(screen.queryByTestId('setting-snow')).toBeNull();
+    fireEvent.click(screen.getByText('Winter'));
+    expect(useSettings.getState().theme).toBe('winter');
+  });
+
+  it('turns the snow off', () => {
+    useSettings.getState().update({ theme: 'winter', snow: true });
+    render(<SettingsDialog onClose={() => undefined} />);
+    fireEvent.click(screen.getByTestId('setting-snow'));
+    expect(useSettings.getState().snow).toBe(false);
+  });
+});
+
+describe('SettingsDialog automatic theme', () => {
+  it('offers Automatic, explains it and saves it', () => {
+    useSettings.getState().update({ theme: 'classic' });
+    render(<SettingsDialog onClose={() => undefined} />);
+    fireEvent.click(screen.getByText('Automatic'));
+    expect(useSettings.getState().theme).toBe('auto');
+    expect(screen.getByText(/winter look in December/)).toBeTruthy();
+  });
+});

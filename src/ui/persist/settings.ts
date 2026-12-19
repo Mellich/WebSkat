@@ -12,6 +12,8 @@ export const SettingsSchema = z.object({
   scoring: z.enum(['seeger', 'standard']),
   bidBubbleMs: z.number().min(0).max(5000).default(1000),
   tutorialSeen: z.boolean().default(false), // a tutorial lesson was finished (docs/ui.md §6)
+  theme: z.enum(['auto', 'classic', 'winter']).default('auto'), // look of the app: auto = winter in December (docs/ui.md §13)
+  snow: z.boolean().default(true), // falling snow in the winter theme
 });
 
 export type Settings = z.infer<typeof SettingsSchema>;
@@ -28,6 +30,8 @@ export function defaultSettings(browserLanguage: string): Settings {
     scoring: 'standard',
     bidBubbleMs: 1000,
     tutorialSeen: false,
+    theme: 'auto',
+    snow: true,
   };
 }
 

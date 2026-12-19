@@ -13,6 +13,7 @@ import { useSession } from '../store/session';
 import { useSettings } from '../store/settings';
 import { GameScreen } from '../game/GameScreen';
 import { TableLobby } from './TableLobby';
+import { useTheme } from '../winter/useTheme';
 import styles from './TableScreen.module.css';
 
 export function TableScreen({ tableKey, invite }: { readonly tableKey: string; readonly invite: string | null }) {
@@ -24,10 +25,11 @@ export function TableScreen({ tableKey, invite }: { readonly tableKey: string; r
   const view = useSession((s) => s.view);
   const name = useSettings((s) => s.name).trim();
   const cardBack = useSettings((s) => s.cardBack);
+  const theme = useTheme();
 
   useEffect(() => {
-    preloadImages(cardImageUrls(cardBack));
-  }, [cardBack]);
+    preloadImages(cardImageUrls(cardBack, theme));
+  }, [cardBack, theme]);
 
   const attached = attachedKey === tableKey && connection !== null;
   useEffect(() => {

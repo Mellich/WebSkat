@@ -15,6 +15,9 @@ import { browserStorage } from '../persist/storage';
 import { navigate, tableHash } from '../router';
 import { useSettings } from '../store/settings';
 import { TutorialCard } from '../tutorial/TutorialCard';
+import { useTheme } from '../winter/useTheme';
+import { ChristmasTree } from '../winter/ChristmasTree';
+import { LightString } from '../winter/LightString';
 import styles from './Home.module.css';
 
 
@@ -30,6 +33,7 @@ export function Home() {
   const t = useT();
   const name = useSettings((s) => s.name);
   const update = useSettings((s) => s.update);
+  const theme = useTheme();
   const [tableName, setTableName] = useState('');
   const [isPublic, setIsPublic] = useState(false);
   const [joinKey, setJoinKey] = useState('');
@@ -105,8 +109,16 @@ export function Home() {
   return (
     <main className={styles.home}>
       <header className={styles.header}>
-        <img className={styles.logo} src={logoUrl()} alt="" />
+        {theme === 'winter' ? <LightString /> : null}
+        <img className={styles.logo} src={logoUrl(theme)} alt="" />
         <h1>{t('home.title')}</h1>
+        {theme === 'winter' ? (
+          <p className={styles.greeting} data-testid="winter-greeting">
+            <ChristmasTree className={styles.tree} />
+            <span>{t('winter.greeting')}</span>
+            <ChristmasTree className={styles.tree} />
+          </p>
+        ) : null}
       </header>
 
       <section className={styles.card}>

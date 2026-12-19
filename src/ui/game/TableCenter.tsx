@@ -7,7 +7,9 @@ import type { GameView, TableView } from '../../table';
 import { SkatPile } from '../components/SkatPile';
 import { CardChip } from '../components/CardChip';
 import { TrickArea, type TrickSlot } from '../components/TrickArea';
-import { stampUrl, type BackIndex } from '../assets';
+import { stampUrl, type BackIndex, type Theme } from '../assets';
+import { useTheme } from '../winter/useTheme';
+import { FeltDecor } from '../winter/FeltDecor';
 import { cls } from '../classNames';
 import { useT } from '../i18n';
 import type { ShownTrick } from './useShownTrick';
@@ -29,10 +31,13 @@ export interface TableCenterProps {
 }
 
 /** The stamp mask; the URL comes from assets.ts so a sub-path deployment works. */
-const STAMP_STYLE = { '--felt-stamp': `url("${stampUrl()}")` } as CSSProperties & Record<'--felt-stamp', string>;
+function stampStyle(theme: Theme): CSSProperties & Record<'--felt-stamp', string> {
+  return { '--felt-stamp': `url("${stampUrl(theme)}")` };
+}
 
 export function TableCenter({ view, game, shown, showLast, cardBack, nameOf, label, bottomBubble, className }: TableCenterProps) {
   const t = useT();
+  const theme = useTheme();
   const placed = placeTrick(shown.plays, trickSeats(view));
   const toSlot = (p: { readonly playerId: string; readonly card: CardId; readonly winner: boolean } | null): TrickSlot | null =>
     p === null ? null : { card: p.card, name: nameOf(p.playerId), winner: p.winner };
@@ -42,7 +47,8 @@ export function TableCenter({ view, game, shown, showLast, cardBack, nameOf, lab
 
   return (
     <div className={cls(className, styles.felt, showSkat && styles.withSkat)} data-testid="felt">
-      <div className={styles.stamp} style={STAMP_STYLE} aria-hidden="true" data-testid="felt-stamp" />
+      <div className={styles.stamp} style={stampStyle(theme)} aria-hidden="true" data-testid="felt-stamp" />
+      {theme === 'winter' ? <FeltDecor /> : null}
       <SkatPile visible={showSkat} back={cardBack} label={t('skat.onTable')} />
       {bottomBubble}
       <TrickArea slots={slots} labelOf={label} {...(shown.holding ? { onDismiss: shown.dismiss, dismissLabel: t('trick.continue') } : {})} />

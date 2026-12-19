@@ -48,3 +48,20 @@ script after changing it. One run takes about a minute.
 |---|---|---|
 | `public/felt-stamp.webp` | the monochrome logo as a white + alpha mask, worn like a used stamp: soft patches of less pressure, a few small holes, slightly wobbly edges (≈ 90 kB) | `TableCenter` (`.stamp`, a CSS `mask` over a darker baize with a light lip and a shadow: the logo looks pressed into the felt) |
 | `public/textures/oak-old.webp` | 1600 × 1000 old oak table top: planks of uneven width and tone, dark seams, butt joints, wavy grain, knots, whitish water marks and dark beer rings, spills, cigarette burns, dents, fine scratches and deep gouges, worn and greasy patches (≈ 170 kB) | `body` background in `global.css` (`cover`, under a lamp glow and darker corners) |
+
+## 6. Winter images (`public/winter/`; committed)
+
+`scripts/make-winter.mjs` (`npm run winter`, via `sharp`, fixed seeds) draws the winter variants from the
+originals in `assets/` and `public/`, which it only reads. One run takes a few seconds.
+
+| File | Content | Used by |
+|---|---|---|
+| `public/winter/cards/CJ|HJ|SJ|DJ.webp` | the four Jacks with a Santa hat on both crowns (128 × 178) | `cardUrl(id, 'winter')`; all other faces stay the same |
+| `public/winter/backs/2.webp` | the default back as Christmas artwork (512 × 712, ≈ 90 kB): a snowy tree with presents, gold ornaments and a Santa hat, from the `mistral-winter` branch. Committed as it is; `make-winter.mjs` never overwrites it | `backUrl(2, 'winter')` |
+| `public/winter/backs/0,1,3.webp` | the other three backs with frost at the edges, snow dots, a snowflake and a hat, white edge | `backUrl(i, 'winter')` |
+| `public/winter/logo.png` | the club logo with a Santa hat and snowflakes (844 × 643) | `logoUrl('winter')` (Home) |
+| `public/winter/felt-stamp.webp` | the felt stamp with the hat pressed in | `stampUrl('winter')` (`TableCenter`) |
+| `public/winter/oak-frost.webp` | the oak table top, cooled, with a night shade and frost specks | `[data-theme='winter'] body` in `styles/winter.css` |
+
+All URL helpers in `assets.ts` take the theme (`'classic'` is the default); components read it from
+`useSettings`, and `preload.ts` preloads the winter files.

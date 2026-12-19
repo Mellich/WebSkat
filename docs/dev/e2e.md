@@ -95,12 +95,12 @@ viewer win the bidding.
 | Game log dialog | `log-dialog`, `log-list`, `log-entry` (one per entry, oldest first) |
 | Players dialog | `players-dialog`, `players-row-<i>`, `replace-<i>`, `replace-with`, `replace-level`, `replace-confirm`, `players-kick-<i>`, `reinvite-<i>`, `invite-code`, `invite-link`, `players-pending`, `players-abort-game` |
 | Lobby | `table-key`, `seat-<i>`, `bot-level-<i>`, `rule-ramsch`, `rule-bock`, `rule-kontra`, `game-limit`, `game-limit-status`, `add-bot`, `start-game` |
-| Game | `bock-info`, `opponent-seat`, `trick-area`, `trick-slot-left`, `trick-slot-right`, `trick-slot-bottom`, `trick-dismiss`, `last-trick`, `status-line`, `bid-summary`, `bid-bubble-left`, `bid-bubble-right`, `bid-bubble-bottom`, `sitting-out`, `sitting-out-you`, `felt`, `felt-stamp`, `skat-pile`, `phase-panel`, `panel-info`, `panel-status`, `panel-summary`, `panel-bock`, `hand-card-<CardId>`, `abort-game` (host, player on turn disconnected) |
+| Game | `bock-info`, `opponent-seat`, `trick-area`, `trick-slot-left`, `trick-slot-right`, `trick-slot-bottom`, `trick-dismiss`, `last-trick`, `status-line`, `bid-summary`, `bid-bubble-left`, `bid-bubble-right`, `bid-bubble-bottom`, `sitting-out`, `sitting-out-you`, `felt`, `felt-stamp`, `felt-rim` (winter), `snowfall`, `snow-drift`, `santa-hat`, `christmas-tree`, `light-string`, `winter-greeting`, `skat-pile`, `phase-panel`, `panel-info`, `panel-status`, `panel-summary`, `panel-bock`, `hand-card-<CardId>`, `abort-game` (host, player on turn disconnected) |
 | Bidding | `bid-submit`, `bid-hold`, `bid-claim`, `bid-pass`, `bid-current`, `bid-turn` |
 | Skat / declare | `pickup`, `play-hand`, `discard-submit`, `declare-option-0..5` (♣ ♠ ♥ ♦ Grand Null), `declare-submit` |
 | Kontra / Re | `kontra`, `re`, `no-double` |
 | Result | `result-dialog`, `continue`, `open-analysis` (opens `#/analysis` in a new tab) |
-| Stats / settings | `stats-dialog`, `stats-tab-standings`, `stats-tab-history`, `stats-tab-charts`, `stats-scoring`, `history-row`, `stats-export-csv`, `settings-dialog`, `settings-tab-display`, `settings-tab-play`, `setting-language`, `setting-confirm`, `setting-scoring`, `setting-trick-display`, `setting-bid-bubble` |
+| Stats / settings | `stats-dialog`, `stats-tab-standings`, `stats-tab-history`, `stats-tab-charts`, `stats-scoring`, `history-row`, `stats-export-csv`, `settings-dialog`, `settings-tab-display`, `settings-tab-play`, `setting-language`, `setting-confirm`, `setting-scoring`, `setting-trick-display`, `setting-bid-bubble`, `setting-theme`, `setting-snow` |
 | Dialogs | `dialog-close` (the × of every `Dialog`), `log-dialog`, `players-dialog`, `about-dialog` |
 
 Find them all: `grep -rhoE 'data-testid=(\{`[^`]*`\}|"[^"]*")' src | sort -u`.

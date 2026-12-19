@@ -4,6 +4,7 @@
 import type { CardId } from '../../engine';
 import { DEFAULT_BACK, backUrl, cardUrl, type BackIndex } from '../assets';
 import { cls } from '../classNames';
+import { useTheme } from '../winter/useTheme';
 import styles from './Card.module.css';
 
 export type CardState = 'normal' | 'disabled' | 'selected' | 'highlight';
@@ -31,7 +32,8 @@ export function Card({
   disabled,
   testId,
 }: CardProps) {
-  const src = id === 'back' ? backUrl(back) : cardUrl(id);
+  const theme = useTheme();
+  const src = id === 'back' ? backUrl(back, theme) : cardUrl(id, theme);
   const className = cls(
     styles.card,
     styles[size],

@@ -119,3 +119,22 @@
     display: none;
   }
 }
+
+/* Winter theme: a rim of snow along the lower edge of the bar. */
+:global([data-theme='winter']) .bar {
+  position: relative;
+  border-bottom-color: #eaf3fb;
+}
+
+:global([data-theme='winter']) .bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 9px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8px 0, #f4f9ff 0 8px, transparent 9px) 0 0 / 22px 9px repeat-x,
+    radial-gradient(circle at 20px 0, #dbe8f6 0 6px, transparent 7px) 0 0 / 31px 9px repeat-x;
+}

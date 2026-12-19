@@ -21,6 +21,7 @@ export const enApp = {
   'common.confirm': 'Confirm',
   'common.key': 'Key',
   'home.title': 'Skatastic Online Tournament System',
+  'winter.greeting': 'Cozy cards by the fire. Happy holidays!',
   'home.name': 'Your name',
   'home.nameRequired': 'Please enter a name (1 to 20 characters).',
   'home.createTitle': 'Create a table',

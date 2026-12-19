@@ -1,0 +1,49 @@
+.tree {
+  display: inline-block;
+  width: 1.6em;
+  height: 2.2em;
+  flex: none;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 45%));
+}
+
+/* Baubles and star twinkle slowly; not under reduced motion. */
+.bauble {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes star {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.18);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bauble,
+  .star {
+    animation: none;
+  }
+}

@@ -2,7 +2,7 @@
 // Module state is fine here: this is UI code, not engine/table code.
 
 import { ALL_CARDS } from '../engine';
-import { backUrl, cardUrl, type BackIndex } from './assets';
+import { backUrl, cardUrl, type BackIndex, type Theme } from './assets';
 
 const loaded = new Set<string>();
 
@@ -13,8 +13,8 @@ function loadImage(url: string): void {
 }
 
 /** All 32 card faces plus the given card back. */
-export function cardImageUrls(back: BackIndex): string[] {
-  return [...ALL_CARDS.map((card) => cardUrl(card)), backUrl(back)];
+export function cardImageUrls(back: BackIndex, theme: Theme = 'classic'): string[] {
+  return [...ALL_CARDS.map((card) => cardUrl(card, theme)), backUrl(back, theme)];
 }
 
 /** Starts loading the urls that were not loaded before. Returns how many were new. */

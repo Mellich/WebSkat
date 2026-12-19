@@ -1,0 +1,14 @@
+/* A strip of snow along the bottom edge, behind the content (z-index -1 like the grain on the body). */
+.drift {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 18px, #f4f9ff 0 11px, transparent 12px) 0 0 / 34px 18px repeat-x,
+    radial-gradient(circle at 28px 20px, #dbe8f6 0 9px, transparent 10px) 0 0 / 46px 18px repeat-x;
+  opacity: 0.9;
+}

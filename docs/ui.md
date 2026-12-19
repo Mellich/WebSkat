@@ -158,6 +158,8 @@ settings are sliders (0–5 s in 0.2 s steps, `input[type='range']`, themed in `
 | `trickDisplayMs` | number 0–5000 ms, slider in 0.2 s steps (600) | yes (`setting-trick-display`, "Show finished trick") |
 | `scoring` | `seeger` \| `standard` (`standard`) | yes (also the toggle in Stats; the result dialog reads it) |
 | `bidBubbleMs` | number 0–5000 ms, slider in 0.2 s steps (1000) | yes (`setting-bid-bubble`, "Show bids as speech bubbles"); each viewer's own, no host pacing |
+| `theme` | `auto` \| `classic` \| `winter` (`auto`) | yes (`setting-theme`, segmented, tab Display); `auto` is winter in December and classic in all other months; §13 |
+| `snow` | boolean (`true`) | yes (`setting-snow`, a `Switch`, shown only in the winter theme) |
 | `tutorialSeen` | boolean (`false`) | no. Set when a tutorial lesson is finished (step 08); it sets the default of "Explain the basics first" and the Home highlight |
 Stored under `webskat.settings`, parsed with zod; invalid data → defaults. Migration: an old
 `botDelayMs` value is copied to `trickDisplayMs`.
@@ -343,3 +345,23 @@ its win rate; tap targets are at least 44 px. The worker and its hook are descri
   hint stay on (with the common tips only; the lesson's own tips describe the fixed deal).
 - Entering the end of any lesson sets `settings.tutorialSeen` (§6). The lesson end is shown over the
   finished table; the screen is keyed by lesson (`App.tsx`), so a new lesson starts fresh.
+
+## 13. Winter theme (`winter/`, `styles/winter.css`)
+
+A cozy Christmas look. `settings.theme` is `auto` by default: `themeFor(setting, now)` (`winter/season.ts`) gives
+`winter` in December (local time) and the tavern look (`classic`) in every other month; `winter` and `classic` force
+one look. Components read the look in effect with `useTheme()`, never the raw setting. Everything is decorative: `aria-hidden`, no pointer events, no layout space, and the animations are
+small and slow and are switched off by `prefers-reduced-motion`.
+
+- `WinterLayer` (rendered once in `App`) sets `data-theme` (the look in effect) on `<html>` and, for winter, renders a strip
+  of snow along the bottom edge (`snow-drift`, behind the content) and `SnowFall` (`snowfall`: 34 flakes, a fixed
+  formula without randomness, faint and small; switch `snow` turns it off).
+- `styles/winter.css` overrides the tokens (spruce `--wood-light` buttons, midnight `--wood`, pine `--felt`,
+  frost-blue panels) and the body background (`public/winter/oak-frost.webp`). Components add their touches in their
+  own module with `:global([data-theme='winter'])`: a snow rim under the top bar, a snow cap on dialogs and Home boards.
+- `ChristmasTree` (twinkling baubles, star, optional presents), `SantaHat` (opponent seats; swings on the
+  player on turn), `LightString` (fairy lights on Home), `FeltDecor` (candy-cane rim around the felt, and two small
+  trees in the corners when the felt is at least 520 × 300 px, a size container query).
+- Images: `assets.ts` helpers take the theme (Jacks with hats, frosted backs, logo and stamp with a hat; `docs/assets.md` §6).
+- New element in the winter theme: use the tokens (never fixed colours for text or panels), keep it `aria-hidden`
+  and `pointer-events: none` when decorative.

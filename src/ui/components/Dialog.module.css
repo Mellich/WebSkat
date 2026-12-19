@@ -107,3 +107,9 @@
   flex-direction: column;
   gap: 14px;
 }
+
+/* Winter theme: a cap of snow on the top edge of every dialog. */
+:global([data-theme='winter']) .dialog {
+  position: relative;
+  border-top: 4px solid #eaf3fb;
+}

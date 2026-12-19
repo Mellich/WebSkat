@@ -9,6 +9,8 @@ import type { Settings } from '../persist/settings';
 import { useSettings } from '../store/settings';
 import { Card } from './Card';
 import { Dialog } from './Dialog';
+import { Switch } from './Switch';
+import { useTheme } from '../winter/useTheme';
 import { SegmentedControl } from './SegmentedControl';
 import { Tabs } from './Tabs';
 import styles from './SettingsDialog.module.css';
@@ -16,6 +18,12 @@ import styles from './SettingsDialog.module.css';
 const BACKS: readonly BackIndex[] = [0, 1, 2, 3];
 const CONFIRM_MODES = ['auto', 'always', 'never'] as const;
 const SCORING_MODES = ['seeger', 'standard'] as const;
+const THEMES = ['auto', 'classic', 'winter'] as const;
+const THEME_LABEL: Record<(typeof THEMES)[number], TranslationKey> = {
+  auto: 'settings.themeAuto',
+  classic: 'settings.themeClassic',
+  winter: 'settings.themeWinter',
+};
 const DURATION_MIN_MS = 0;
 const DURATION_MAX_MS = 5000;
 const DURATION_STEP_MS = 200;
@@ -97,6 +105,7 @@ interface SectionProps {
 }
 
 function DisplaySettings({ settings, update, t }: SectionProps) {
+  const winter = useTheme() === 'winter';
   return (
     <>
       <fieldset className={styles.field}>
@@ -113,6 +122,28 @@ function DisplaySettings({ settings, update, t }: SectionProps) {
             update({ language });
           }}
         />
+      </fieldset>
+
+      <fieldset className={styles.field}>
+        <legend>{t('settings.theme')}</legend>
+        <SegmentedControl
+          label={t('settings.theme')}
+          testId="setting-theme"
+          options={THEMES.map((theme) => ({
+            value: theme,
+            label: t(THEME_LABEL[theme]),
+          }))}
+          value={settings.theme}
+          onChange={(theme) => {
+            update({ theme });
+          }}
+        />
+        {settings.theme === 'auto' ? <p className={styles.hint}>{t('settings.themeAutoHint')}</p> : null}
+        {winter ? (
+          <Switch checked={settings.snow} testId="setting-snow" onChange={(snow) => { update({ snow }); }}>
+            {t('settings.snow')}
+          </Switch>
+        ) : null}
       </fieldset>
 
       <fieldset className={styles.field}>

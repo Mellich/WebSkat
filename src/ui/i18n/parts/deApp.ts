@@ -23,6 +23,7 @@ export const deApp: Record<keyof typeof enApp, string> = {
   'common.confirm': 'Bestätigen',
   'common.key': 'Schlüssel',
   'home.title': 'Skatastisches Onlineturniersystem',
+  'winter.greeting': 'Gemütliche Karten am Kamin. Frohe Festtage!',
   'home.name': 'Dein Name',
   'home.nameRequired': 'Bitte gib einen Namen ein (1 bis 20 Zeichen).',
   'home.createTitle': 'Tisch eröffnen',

@@ -113,3 +113,21 @@ describe('session persistence', () => {
     expect(loadSession(memoryStorage({ 'webskat.session': JSON.stringify(value) }))).toBeNull();
   });
 });
+
+describe('theme settings', () => {
+  it('defaults to the automatic theme with snow, also for settings stored before the theme existed', () => {
+    expect(defaultSettings('en')).toMatchObject({ theme: 'auto', snow: true });
+    const old = { ...defaultSettings('en'), theme: undefined, snow: undefined };
+    const storage = memoryStorage();
+    storage.setItem('webskat.settings', JSON.stringify(old));
+    expect(loadSettings(storage, 'en')).toMatchObject({ theme: 'auto', snow: true });
+  });
+
+  it('keeps a stored classic theme and rejects an unknown one', () => {
+    const storage = memoryStorage();
+    saveSettings(storage, { ...defaultSettings('en'), theme: 'classic', snow: false });
+    expect(loadSettings(storage, 'en')).toMatchObject({ theme: 'classic', snow: false });
+    storage.setItem('webskat.settings', JSON.stringify({ ...defaultSettings('en'), theme: 'summer' }));
+    expect(loadSettings(storage, 'en')).toEqual(defaultSettings('en'));
+  });
+});

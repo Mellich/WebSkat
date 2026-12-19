@@ -161,3 +161,24 @@
     grid-column: auto;
   }
 }
+
+/* Winter theme: trees beside a greeting under the title, snow on the boards. */
+.greeting {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.tree {
+  font-size: 1.1rem;
+}
+
+:global([data-theme='winter']) .card {
+  border-top: 3px solid #eaf3fb;
+  background-image: radial-gradient(circle at 100% 0%, transparent 0 34px, rgb(170 210 245 / 16%) 35px 37px, transparent 39px), var(--grain);
+}

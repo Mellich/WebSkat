@@ -1,0 +1,38 @@
+/* The winter theme (docs/ui.md §13): a cabin at night under snow. It only overrides the tokens and the
+   page background of tokens.css / global.css; per-component touches live in the component's module
+   (`:global([data-theme='winter'])`). Loaded after global.css; the Settings dialog switches it. */
+[data-theme='winter'] {
+  /* Spruce and midnight instead of oak and beer */
+  --wood-dark: #0b1822;
+  --wood: #17302c;
+  --wood-light: #2f6b4f;
+  --oak-edge: #06110e;
+  --smoke: rgb(6 16 28 / 60%);
+
+  /* Pine-green baize */
+  --felt: #22523a;
+  --felt-dark: #11301f;
+  --felt-worn: rgb(200 235 220 / 8%);
+
+  --panel: rgb(13 30 38 / 88%);
+  --panel-solid: #102128;
+  --ink: #f6f9ff;
+  --muted: #c4d5e6;
+  --accent: #f2b84b;
+  --brass: #c79a3c;
+}
+
+[data-theme='winter'] body {
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgb(255 214 150 / 24%), transparent 60%),
+    radial-gradient(ellipse at 12% 105%, rgb(0 0 0 / 45%), transparent 55%),
+    radial-gradient(ellipse at 100% 25%, rgb(0 0 0 / 30%), transparent 45%),
+    radial-gradient(ellipse at 70% 80%, rgb(190 225 255 / 8%), transparent 35%),
+    url('/winter/oak-frost.webp');
+}
+
+/* The felt stamp of the winter theme is a little lighter (the hat is a big shape). */
+[data-theme='winter'] h1,
+[data-theme='winter'] h2 {
+  text-shadow: 0 2px 0 rgb(0 0 0 / 45%), 0 0 14px rgb(160 210 255 / 25%);
+}

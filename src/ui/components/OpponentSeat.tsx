@@ -4,6 +4,8 @@ import type { CardId } from '../../engine';
 import type { BackIndex } from '../assets';
 import { cls } from '../classNames';
 import { cardLabel } from '../cardNames';
+import { useTheme } from '../winter/useTheme';
+import { SantaHat } from '../winter/SantaHat';
 import { Card } from './Card';
 import { ConnectionDot } from './ConnectionDot';
 import styles from './OpponentSeat.module.css';
@@ -42,6 +44,7 @@ function shownCards(count: number, openCards: readonly CardId[], labelOf: (card:
 
 export function OpponentSeat(props: OpponentSeatProps) {
   const { name, connected = true, role, count, isTurn = false, isDeclarer = false, openCards = [], back, labelOf = cardLabel } = props;
+  const winter = useTheme() === 'winter';
   return (
     <section
       className={cls(styles.seat, isTurn && styles.turn, isDeclarer && styles.declarer)}
@@ -49,6 +52,11 @@ export function OpponentSeat(props: OpponentSeatProps) {
       data-testid="opponent-seat"
     >
       <header className={styles.header}>
+        {winter ? (
+          <span className={styles.hatAnchor} aria-hidden="true">
+            <SantaHat className={styles.hat} />
+          </span>
+        ) : null}
         <span className={styles.name}>{name}</span>
         <ConnectionDot connected={connected} />
         {role === undefined ? null : <span className={styles.role}>{role}</span>}

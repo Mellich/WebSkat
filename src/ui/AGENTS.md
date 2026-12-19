@@ -17,6 +17,7 @@ screen, `docs/ui-game-screen.md`. Stats UI: `docs/statistics.md` §3. Test ids: 
   (`connection.send(command)`). Network setup lives in `net/actions.ts` only.
 - All user-visible text through `useT()` / `t('key', params)`; add keys to **both**
   `i18n/parts/enApp|enGame|enPanels.ts` and the matching `de*.ts` part (`en.ts`/`de.ts` only merge). Error toasts use `error.<CODE>`.
+- **Two looks: tavern (`classic`) and winter.** Both are dark. Winter decoration lives in `winter/`, is `aria-hidden` with `pointer-events: none`, and any animation must stop under `prefers-reduced-motion` (`docs/ui.md` §13).
 - **Match the dark theme for every new element.** Use the tokens (`--ink`, `--panel-solid`, `--accent`); native controls (`select` + `option`, inputs, scrollbars) are themed in `styles/global.css` with `color-scheme: dark`. Never leave browser-default light controls; add a global rule for a new element type (`docs/ui.md` §10).
 - Image URLs only via `assets.ts` (`import.meta.env.BASE_URL`).
 - `localStorage` only through `persist/storage.ts` and `persist/*`; zod-validate on read; wrap in
@@ -77,7 +78,7 @@ screen, `docs/ui-game-screen.md`. Stats UI: `docs/statistics.md` §3. Test ids: 
 | `analysis/runner.ts` (+ test) | `createRunner({post, schedule, seed})`: the sampling loop (batches via `scoreBatch`, stale ids dropped, cap `MAX_SAMPLES_PER_CARD`); no worker, no DOM |
 | `analysis/analysis.worker.ts` | the module worker: `createRunner` on `postMessage`; `setTimeout` as scheduler |
 | `analysis/useCardScores.ts` (+ test) | `useCardScores(input, plays, useRealHands, paused)`: one worker per screen, restarts on a new position, pause/resume keeps the stats; `defaultWorkerFactory` (the real `Worker`) |
-| `assets.ts` | `cardUrl`, `backUrl`, `logoUrl`, `stampUrl` (felt stamp), `BackIndex`, `DEFAULT_BACK` |
+| `assets.ts` | `cardUrl`, `backUrl`, `logoUrl`, `stampUrl` (felt stamp), each with an optional `Theme` (`classic` \| `winter`), `BackIndex`, `DEFAULT_BACK` |
 | `preload.ts` | `cardImageUrls(back)`, `preloadImages(urls)`: loads card faces and back once per page |
 | `cardNames.ts` | `cardLabel` (English fallback card name, default prop of components) |
 | `classNames.ts` | `cls(...)` joins class names |
@@ -114,7 +115,8 @@ screen, `docs/ui-game-screen.md`. Stats UI: `docs/statistics.md` §3. Test ids: 
 | `net/transport.ts` | `getTransport()` (one Trystero transport per page) |
 | `i18n/` | `en.ts` (source, `TranslationKey`), `de.ts`, `index.ts` (`translate`, `useT`, `translateNow`, `Language`) |
 | `i18n/parts/` | `enApp`, `enGame`, `enPanels`, `enAnalysis`, `enLog`, `enTutorial`, `enTutorialBasics`, `enTutorialLessons` and their `de*` twins: the dictionary split (each key in one part) |
-| `styles/` | `tokens.css` (colors, `--card-w`…), `global.css` |
+| `styles/` | `tokens.css` (colors, `--card-w`…), `global.css`, `winter.css` (winter theme token and body overrides, `[data-theme='winter']`) |
+| `winter/` | the winter theme (`docs/ui.md` §13): `WinterLayer` (`data-theme` on `<html>`, snow drift, `SnowFall`), `SnowFall` (+ css; `flakeAt` pure), `ChristmasTree`, `SantaHat`, `LightString`, `FeltDecor` (each with its `.module.css`), `season.ts` (`themeFor`: auto = winter in December) + `useTheme` (the look in effect; components never read `settings.theme` directly), `season.test.ts`, `WinterLayer.test.tsx` |
 | `dev/` | `DevLocal.tsx` + `localTable.ts` (`#/dev/local`), `Gallery.tsx` (`#/dev/gallery`) |
 | `*.test.ts(x)` | component/hook tests (jsdom pragma) and pure UI helper tests |
 

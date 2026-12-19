@@ -1,0 +1,14 @@
+.hat {
+  display: inline-block;
+  width: 1.5em;
+  height: 1em;
+  flex: none;
+  align-self: center;
+  transform-origin: 20% 100%;
+}
+
+/* The pompom swings a little on the player whose turn it is (OpponentSeat.module.css sets the animation). */
+.pompom {
+  transform-box: fill-box;
+  transform-origin: center;
+}
